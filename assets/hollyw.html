@@ -1,7 +1,10 @@
-<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
-    <meta charset="UTF-8">
-    <title>Hollywood Win - Career Mode</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>HollyWin – Career Prototype</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -10,16 +13,15 @@
             theme: {
                 extend: {
                     colors: {
-                        'hw-dark': '#121212',
-                        'hw-card': '#1E1E1E',
-                        'hw-red': '#E53E3E',
-                        'hw-gold': '#D4AF37',
-                        'hw-gold-light': '#F6E05E',
-                        'hw-text-secondary': '#A0A0A0',
-                        'hw-accent': '#FF4500'
+                        'hw-dark': '#0c0c0f',
+                        'hw-card': '#17181d',
+                        'hw-card-soft': '#1e2027',
+                        'hw-red': '#e53e3e',
+                        'hw-gold': '#f6e05e',
+                        'hw-gold-deep': '#d4af37'
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
                         display: ['Playfair Display', 'serif']
                     }
                 }
@@ -27,1720 +29,1307 @@
         }
     </script>
 
-    <!-- Icons & Plotly -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Plotly -->
     <script src="https://cdn.plot.ly/plotly-3.1.1.min.js"></script>
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
 
     <style>
-        body {
-            -webkit-tap-highlight-color: transparent;
-        }
-        .glass-effect {
-            background: rgba(30, 30, 30, 0.7);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
+        html, body { height: 100%; }
+        body { -webkit-tap-highlight-color: transparent; }
+
         .gradient-text {
-            background: linear-gradient(to right, #D4AF37, #F6E05E);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            background: linear-gradient(90deg,#f6e05e,#d4af37);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
         }
         .hw-btn-primary {
-            background: linear-gradient(90deg, #E53E3E 0%, #C53030 100%);
-            box-shadow: 0 4px 14px 0 rgba(229, 62, 62, 0.39);
+            background: linear-gradient(90deg,#e53e3e,#c53030);
+            box-shadow:0 6px 18px rgba(229,62,62,.45);
         }
-        .hw-card-hover:active {
-            transform: scale(0.98);
-            transition: transform 0.1s;
+        .mission-option-selected {
+            border-color:#f6e05e !important;
+            background-color:rgba(246,224,94,0.06) !important;
         }
+        .mission-option-correct {
+            border-color:#22c55e !important;
+            background-color:rgba(34,197,94,0.1) !important;
+        }
+        .mission-option-wrong {
+            border-color:#ef4444 !important;
+            background-color:rgba(239,68,68,0.1) !important;
+        }
+        .quiz-option-selected {
+            border-color:#f6e05e !important;
+            background-color:rgba(246,224,94,0.06) !important;
+        }
+        .quiz-option-correct {
+            border-color:#22c55e !important;
+            background-color:rgba(34,197,94,0.1) !important;
+        }
+        .quiz-option-wrong {
+            border-color:#ef4444 !important;
+            background-color:rgba(239,68,68,0.1) !important;
+        }
+        .toggle-pill { transition:background-color .18s ease; }
+        .toggle-thumb { transition:transform .18s ease; }
         .hw-hidden { display:none; }
-        .hw-option-selected {
-            border-color:#D4AF37!important;
-            background-color:rgba(212,175,55,0.08)!important;
-        }
-        .hw-option-correct {
-            border-color:#D4AF37!important;
-            background-color:rgba(212,175,55,0.15)!important;
-        }
-        .hw-option-wrong {
-            border-color:#E53E3E!important;
-            background-color:rgba(229,62,62,0.1)!important;
-        }
-        .toggle-pill {
-            transition: background-color .2s ease;
-        }
-        .toggle-thumb {
-            transition: transform .2s ease;
-        }
-
-        /* overlay for avatar upload in settings card */
-        .avatar-upload-overlay {
-            background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2));
-        }
-        .avatar-upload-button {
-            background: rgba(0,0,0,0.75);
-        }
-        .avatar-upload-button:hover {
-            background: rgba(0,0,0,0.9);
-        }
     </style>
 </head>
 
 <body class="bg-hw-dark text-white font-sans overflow-x-hidden">
 
-<div class="max-w-md mx-auto px-4 py-4 space-y-6">
+<div class="min-h-screen flex flex-col items-center">
+    <div class="w-full max-w-5xl px-4 sm:px-6 lg:px-8 pb-10">
 
-    <!-- HEADER -->
-    <header class="glass-effect border border-gray-800 rounded-2xl px-4 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-film text-hw-gold text-xl"></i>
-                <span class="font-display font-bold text-lg tracking-wide">
-                    Holly<span class="text-hw-gold">Win</span>
-                </span>
-            </div>
-        </div>
-        <div class="flex items-center gap-3">
-            <div class="bg-gray-900 rounded-full px-3 py-1 flex items-center gap-2 border border-gray-700">
-                <i class="fa-solid fa-gem text-hw-gold text-xs"></i>
-                <span id="xp-balance" class="text-xs font-bold text-hw-gold">2,450</span>
-            </div>
-            <div class="w-8 h-8 rounded-full overflow-hidden border border-hw-gold">
-                <!-- Глобальный аватар, обновляется вместе с настройками -->
-                <img id="header-avatar" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg" alt="Profile" class="w-full h-full object-cover">
-            </div>
-        </div>
-    </header>
-
-    <!-- TABS -->
-    <nav class="bg-hw-card rounded-2xl border border-gray-800 px-3 py-2 flex justify-between text-xs">
-        <button data-view="home" class="px-3 py-2 rounded-xl text-gray-400 hover:text-hw-gold">
-            <i class="fa-solid fa-house mr-1"></i> Home
-        </button>
-        <button data-view="career" class="px-3 py-2 rounded-xl text-hw-gold font-semibold bg-gray-900">
-            <i class="fa-solid fa-briefcase mr-1"></i> Career
-        </button>
-        <button data-view="quiz" class="px-3 py-2 rounded-xl text-gray-400 hover:text-hw-gold">
-            <i class="fa-solid fa-bolt mr-1"></i> Quiz
-        </button>
-        <button data-view="achievements" class="px-3 py-2 rounded-xl text-gray-400 hover:text-hw-gold">
-            <i class="fa-solid fa-trophy mr-1"></i> Trophies
-        </button>
-        <button data-view="settings" class="px-3 py-2 rounded-xl text-gray-400 hover:text-hw-gold">
-            <i class="fa-solid fa-gear mr-1"></i> Settings
-        </button>
-    </nav>
-
-    <!-- HOME -->
-    <section id="view-home" class="hw-hidden space-y-6">
-        <section class="relative overflow-hidden rounded-2xl bg-gray-900 border border-gray-800">
-            <div class="absolute inset-0">
-                <div class="w-full h-full bg-gradient-to-br from-hw-red/40 via-hw-dark to-hw-dark"></div>
-            </div>
-            <div class="relative z-10 p-5">
-                <h1 class="text-2xl font-display font-bold mb-2">
-                    Welcome to Hollywood Win
-                </h1>
-                <p class="text-sm text-gray-300 mb-4">
-                    Jump back into your career, challenge yourself with quick quizzes,
-                    and collect trophies on the red carpet.
-                </p>
-                <button id="home-go-career" class="w-full py-2.5 bg-hw-gold text-black font-bold text-sm rounded-lg
-                               hover:bg-yellow-400 transition-colors flex items-center justify-center gap-2">
-                    <span>Go to Career Mode</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </button>
-            </div>
-        </section>
-    </section>
-
-    <!-- QUIZ -->
-    <section id="view-quiz" class="hw-hidden space-y-5">
-        <!-- Header -->
-        <div class="flex items-center justify-between">
-            <div>
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-bolt text-yellow-400"></i>
-                    Quick Quiz
-                </h2>
-                <p class="text-xs text-gray-400 mt-1">
-                    10–30 second questions to keep your film instincts sharp.
-                </p>
-            </div>
-            <div class="bg-gray-900 px-3 py-1 rounded-full border border-gray-700 text-[10px] text-gray-300">
-                Streak: <span id="quiz-streak" class="text-hw-gold font-bold">0</span>
-            </div>
-        </div>
-
-        <!-- Mode selector -->
-        <div class="bg-hw-card rounded-2xl border border-gray-800 p-3 flex items-center justify-between">
-            <div class="flex gap-2 text-xs">
-                <button class="quiz-mode-btn px-3 py-1.5 rounded-full bg-gray-900 text-hw-gold font-semibold border border-hw-gold text-[11px]" data-mode="all">
-                    All Skills
-                </button>
-                <button class="quiz-mode-btn px-3 py-1.5 rounded-full bg-gray-800 text-gray-300 border border-gray-700 text-[11px]" data-mode="acting">
-                    Acting
-                </button>
-                <button class="quiz-mode-btn px-3 py-1.5 rounded-full bg-gray-800 text-gray-300 border border-gray-700 text-[11px]" data-mode="directing">
-                    Directing
-                </button>
-            </div>
-            <button id="quiz-reset" class="text-[11px] text-gray-400 hover:text-hw-red flex items-center gap-1">
-                <i class="fa-solid fa-rotate-left text-[10px]"></i> Reset
-            </button>
-        </div>
-
-        <!-- Main quiz card -->
-        <div class="bg-gray-800 rounded-2xl border border-gray-700 overflow-hidden shadow-xl">
-            <div class="bg-gray-900 px-4 py-3 flex justify-between items-center border-b border-gray-700">
-                <div>
-                    <p class="text-[11px] text-hw-gold font-semibold uppercase tracking-wide" id="quiz-meta-topic">Acting · Emotion</p>
-                    <p class="text-xs text-gray-300 mt-0.5" id="quiz-meta-difficulty">Difficulty: Easy</p>
-                </div>
-                <div class="text-right">
-                    <p class="text-[10px] text-gray-400">Question</p>
-                    <p class="text-sm font-semibold" id="quiz-counter">1 / 5</p>
-                </div>
-            </div>
-
-            <div class="px-4 pt-4 pb-1 flex items-center justify-between">
+        <!-- HEADER -->
+        <header class="sticky top-0 z-30 bg-hw-dark/95 backdrop-blur border-b border-slate-800 mb-3">
+            <div class="flex items-center justify-between py-3">
                 <div class="flex items-center gap-2">
-                    <i class="fa-regular fa-clock text-gray-400 text-xs"></i>
-                    <div class="w-28 h-1.5 bg-gray-700 rounded-full overflow-hidden">
-                        <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-green-400 via-yellow-300 to-red-500" style="width:100%;"></div>
-                    </div>
-                </div>
-                <div class="text-[11px] text-gray-400">
-                    Time left: <span id="quiz-time-left" class="text-gray-200">15</span>s
-                </div>
-            </div>
-
-            <div class="px-4 pb-4">
-                <p id="quiz-question-text" class="text-sm text-gray-200 mt-1 mb-3">
-                    Question text will appear here.
-                </p>
-
-                <div id="quiz-options" class="space-y-2 mb-3">
-                    <!-- options -->
-                </div>
-
-                <p id="quiz-feedback" class="text-xs text-gray-300 hw-hidden"></p>
-            </div>
-
-            <div class="bg-gray-900 px-4 py-3 border-t border-gray-700 flex gap-3">
-                <button id="quiz-skip" class="flex-1 py-2 rounded-lg bg-gray-800 text-gray-200 text-xs font-semibold border border-gray-600">
-                    Skip
-                </button>
-                <button id="quiz-next" class="flex-[2] py-2 rounded-lg hw-btn-primary text-white text-xs font-semibold">
-                    Check Answer
-                </button>
-            </div>
-        </div>
-
-        <!-- Quiz stats -->
-        <div class="grid grid-cols-3 gap-3 text-center text-[11px]">
-            <div class="bg-gray-900 rounded-xl border border-gray-800 px-2 py-3">
-                <p class="text-gray-400 mb-1">Accuracy</p>
-                <p id="quiz-accuracy" class="text-hw-gold font-bold text-base">0%</p>
-            </div>
-            <div class="bg-gray-900 rounded-xl border border-gray-800 px-2 py-3">
-                <p class="text-gray-400 mb-1">Best Streak</p>
-                <p id="quiz-best-streak" class="text-blue-400 font-bold text-base">0</p>
-            </div>
-            <div class="bg-gray-900 rounded-xl border border-gray-800 px-2 py-3">
-                <p class="text-gray-400 mb-1">Total Qs</p>
-                <p id="quiz-total-answered" class="text-emerald-400 font-bold text-base">0</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- TROPHIES -->
-    <section id="view-achievements" class="hw-hidden space-y-5">
-        <div class="flex items-center justify-between">
-            <div>
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-trophy text-hw-gold"></i>
-                    Trophies
-                </h2>
-                <p class="text-xs text-gray-400 mt-1">
-                    Collect cinematic milestones across all roles and modes.
-                </p>
-            </div>
-            <div class="text-[11px] text-gray-400 text-right">
-                Total: <span id="trophies-total" class="text-hw-gold font-bold">4</span><br>
-                Completed: <span id="trophies-earned" class="text-emerald-400 font-bold">1</span>
-            </div>
-        </div>
-
-        <!-- Filter pills -->
-        <div class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 text-[11px]">
-            <button class="trophy-filter px-3 py-1.5 rounded-full bg-gray-900 text-hw-gold border border-hw-gold whitespace-nowrap" data-filter="all">
-                All
-            </button>
-            <button class="trophy-filter px-3 py-1.5 rounded-full bg-gray-800 text-gray-300 border border-gray-700 whitespace-nowrap" data-filter="career">
-                Career
-            </button>
-            <button class="trophy-filter px-3 py-1.5 rounded-full bg-gray-800 text-gray-300 border border-gray-700 whitespace-nowrap" data-filter="quiz">
-                Quiz
-            </button>
-            <button class="trophy-filter px-3 py-1.5 rounded-full bg-gray-800 text-gray-300 border border-gray-700 whitespace-nowrap" data-filter="special">
-                Special
-            </button>
-        </div>
-
-        <!-- Highlighted row -->
-        <div class="bg-hw-card rounded-2xl border border-gray-800 p-4">
-            <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-b from-gray-700 to-gray-800
-                                border-2 border-hw-gold flex items-center justify-center shadow-lg">
-                        <i class="fa-solid fa-star text-hw-gold text-lg"></i>
-                    </div>
-                    <div>
-                        <p class="text-sm font-semibold">Rising Star</p>
-                        <p class="text-[11px] text-gray-400">Earn 1,000 XP in any role</p>
-                    </div>
-                </div>
-                <button id="trophies-highlight-info" class="text-[11px] text-gray-300 hover:text-white flex items-center gap-1">
-                    <i class="fa-solid fa-circle-info text-xs"></i> Details
-                </button>
-            </div>
-
-            <div class="flex items-center justify-between text-[11px]">
-                <div class="flex items-center gap-2">
-                    <div class="w-20 h-1.5 bg-gray-700 rounded-full overflow-hidden">
-                        <div id="trophies-highlight-progress" class="h-full bg-hw-gold" style="width:65%;"></div>
-                    </div>
-                    <span id="trophies-highlight-label" class="text-hw-gold font-semibold">65%</span>
-                </div>
-                <span id="trophies-highlight-status" class="px-2 py-0.5 rounded-full bg-emerald-900/60 text-emerald-300 border border-emerald-500/40 text-[10px]">
-                    Unlocked
-                </span>
-            </div>
-        </div>
-
-        <!-- Grid -->
-        <div id="trophies-grid" class="grid grid-cols-2 gap-3 text-[11px]">
-            <!-- JS fills -->
-        </div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section id="view-settings" class="hw-hidden space-y-5">
-        <div class="flex items-center justify-between">
-            <div>
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-gear text-gray-300"></i>
-                    Settings
-                </h2>
-                <p class="text-xs text-gray-400 mt-1">
-                    Personalize how Hollywood Win feels and behaves on your device.
-                </p>
-            </div>
-            <div class="text-right text-[11px] text-gray-400">
-                Version<br><span class="text-gray-200 font-semibold">0.9.0</span>
-            </div>
-        </div>
-
-        <!-- Toggles -->
-        <div class="bg-hw-card rounded-2xl border border-gray-800 p-4 space-y-3">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-semibold">Sound Effects</p>
-                    <p class="text-[11px] text-gray-400">Subtle clicks and rewards when you interact.</p>
-                </div>
-                <button class="settings-toggle toggle-pill w-11 h-6 rounded-full flex items-center px-0.5 bg-emerald-500" data-setting="sound">
-                    <div class="toggle-thumb w-5 h-5 rounded-full bg-white shadow transform translate-x-5"></div>
-                </button>
-            </div>
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-semibold">Haptic Feedback</p>
-                    <p class="text-[11px] text-gray-400">Use device vibration for key actions (where supported).</p>
-                </div>
-                <button class="settings-toggle toggle-pill w-11 h-6 rounded-full flex items-center px-0.5 bg-emerald-500" data-setting="haptics">
-                    <div class="toggle-thumb w-5 h-5 rounded-full bg-white shadow transform translate-x-5"></div>
-                </button>
-            </div>
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-semibold">Reduced Motion</p>
-                    <p class="text-[11px] text-gray-400">Limit subtle animations for smoother performance.</p>
-                </div>
-                <button class="settings-toggle toggle-pill w-11 h-6 rounded-full flex items-center px-0.5 bg-gray-600" data-setting="motion">
-                    <div class="toggle-thumb w-5 h-5 rounded-full bg-white shadow"></div>
-                </button>
-            </div>
-        </div>
-
-        <!-- Profile (с загрузкой фото) -->
-        <div class="bg-hw-card rounded-2xl border border-gray-800 p-4 space-y-3">
-            <div class="flex items-center gap-3">
-                <div class="relative">
-                    <!-- основной аватар в настройках -->
-                    <div class="w-12 h-12 rounded-full overflow-hidden border border-gray-700">
-                        <img id="settings-avatar" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg" alt="Profile" class="w-full h-full object-cover">
-                    </div>
-
-                    <!-- интерактивная кнопка изменения фото -->
-                    <button id="avatar-change-btn" class="absolute inset-0 flex flex-col items-center justify-end avatar-upload-overlay
-                                   opacity-0 hover:opacity-100 transition-opacity text-[9px] text-gray-100 rounded-full">
-                        <div class="w-full flex items-center justify-center pb-1">
-                            <span class="avatar-upload-button px-2 py-0.5 rounded-full flex items-center gap-1">
-                                <i class="fa-solid fa-camera text-[8px]"></i>
-                                <span>Change</span>
-                            </span>
-                        </div>
-                    </button>
-                    <!-- скрытый input для выбора файла -->
-                    <input type="file" id="avatar-file-input" accept="image/*" class="hidden">
-                </div>
-
-            <div class="flex-1">
-                <div class="flex justify-between items-center">
-                    <p class="text-sm font-semibold">You</p>
-                    <span id="settings-career-title" class="text-[11px] text-hw-gold font-semibold">
-                        Rising Star
+                    <i class="fa-solid fa-clapperboard text-hw-gold text-xl"></i>
+                    <span class="font-display text-lg font-semibold">
+                        Holly<span class="text-hw-gold-deep">Win</span>
                     </span>
                 </div>
-                <p class="text-[11px] text-gray-400">
-                    Career level <span id="settings-level-label">12</span> · XP <span id="settings-xp-label">2450</span>
-                </p>
-            </div>
-        </div>
-            <button id="settings-reset-progress" class="w-full mt-1 py-2 text-xs rounded-lg border border-red-500/60 text-red-300 bg-red-900/20">
-                Reset demo progress
-            </button>
 
-            <!-- Подсказка по фото профиля -->
-            <p class="text-[10px] text-gray-500">
-                Profile photo is stored only in this browser tab and disappears after refresh – no upload to any server.
-            </p>
-        </div>
-
-        <!-- About -->
-        <div class="bg-hw-card rounded-2xl border border-gray-800 p-4 text-[11px] text-gray-300 space-y-2">
-            <p class="font-semibold text-gray-100">About Hollywood Win</p>
-            <p>
-                This is a tap-friendly prototype of a learning game where you climb the Hollywood ladder by making
-                smarter creative decisions.
-            </p>
-            <p class="text-gray-500">
-                Built for design exploration – no real purchases, logins or data storage.
-            </p>
-        </div>
-    </section>
-
-    <!-- CAREER -->
-    <section id="view-career" class="space-y-6">
-
-        <!-- HERO -->
-        <section id="career-hero" class="relative overflow-hidden rounded-2xl bg-gray-900 border border-gray-800">
-            <div class="absolute inset-0">
-                <img class="w-full h-full object-cover opacity-40" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/ad6a2bc6c2-742b324b9a53d2ff81cc.png" alt="hollywood red carpet premiere night">
-                <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent"></div>
-            </div>
-
-            <div class="relative z-10 p-5">
-                <div class="flex justify-between items-start mb-4">
-                    <div>
-                        <h2 class="text-xs font-bold text-hw-gold uppercase tracking-wider mb-1">
-                            Current Status
-                        </h2>
-                        <h1 id="career-status-title" class="text-2xl font-display font-bold text-white">
-                            Rising Star
-                        </h1>
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 border border-slate-700">
+                        <i class="fa-solid fa-gem text-hw-gold text-xs"></i>
+                        <span id="xp-balance" class="text-xs font-semibold text-hw-gold-deep">2,450</span>
                     </div>
-                    <div class="bg-gray-800/80 backdrop-blur-sm rounded-full px-3 py-1
-                                border border-gray-700">
-                        <span id="career-level" class="text-xs text-gray-300">Lvl 12</span>
+                    <div class="w-9 h-9 rounded-full overflow-hidden border border-hw-gold-deep">
+                        <img id="header-avatar"
+                             src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg"
+                             alt="Profile" class="w-full h-full object-cover">
                     </div>
                 </div>
+            </div>
 
-                <div class="space-y-3">
-                    <div class="flex justify-between text-sm text-gray-300">
-                        <span>XP to next level</span>
-                        <span id="career-xp-label" class="font-bold text-white">850 / 1200</span>
-                    </div>
-                    <div class="h-2 w-full bg-gray-800 rounded-full overflow-hidden">
-                        <div id="career-xp-bar" class="h-full bg-gradient-to-r from-hw-gold to-yellow-300" style="width:70%;"></div>
-                    </div>
-                    <p id="career-next-milestone" class="text-xs text-gray-400 mt-2">
-                        Next Milestone: First Feature Film Role
+            <!-- NAV TABS -->
+            <nav class="flex items-center justify-between bg-hw-card-soft rounded-xl px-2 py-1 text-xs">
+                <button data-view="home"
+                        class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-hw-gold">
+                    <i class="fa-solid fa-house mr-1"></i> Home
+                </button>
+                <button data-view="career"
+                        class="px-3 py-1.5 rounded-lg bg-slate-900 text-hw-gold-deep font-semibold">
+                    <i class="fa-solid fa-briefcase mr-1"></i> Career
+                </button>
+                <button data-view="quiz"
+                        class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-hw-gold">
+                    <i class="fa-solid fa-bolt mr-1"></i> Quiz
+                </button>
+                <button data-view="trophies"
+                        class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-hw-gold">
+                    <i class="fa-solid fa-trophy mr-1"></i> Trophies
+                </button>
+                <button data-view="settings"
+                        class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-hw-gold">
+                    <i class="fa-solid fa-gear mr-1"></i> Settings
+                </button>
+            </nav>
+        </header>
+
+        <!-- HOME -->
+        <section id="view-home" class="space-y-5 hw-hidden">
+            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 rounded-2xl border border-slate-700 overflow-hidden relative">
+                <div class="absolute inset-0 opacity-40"
+                     style="background-image:radial-gradient(circle at 0 0,rgba(246,224,94,.25),transparent 55%),radial-gradient(circle at 100% 100%,rgba(229,62,62,.5),transparent 55%);"></div>
+                <div class="relative p-6">
+                    <p class="text-xs font-semibold text-hw-gold-deep mb-1 uppercase tracking-wide">
+                        Welcome back
                     </p>
+                    <h1 class="text-2xl font-display font-semibold mb-2">
+                        Build your <span class="gradient-text">Hollywood career</span> step by step.
+                    </h1>
+                    <p class="text-sm text-slate-300 mb-4 max-w-prose">
+                        Choose a path, pass cinematic missions and track how your skills grow.
+                        This is a touch‑friendly prototype tailored for iPad.
+                    </p>
+                    <button id="home-to-career"
+                            class="hw-btn-primary w-full sm:w-auto px-5 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2">
+                        <span>Jump into Career</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- ROLES -->
-        <section id="role-selection">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-lg font-bold text-white">Choose Your Path</h2>
-                <button id="view-all-roles-btn" class="text-hw-gold text-xs font-bold">
-                    View All
-                </button>
+        <!-- CAREER -->
+        <section id="view-career" class="space-y-6">
+
+            <!-- HERO + RADAR -->
+            <div class="grid lg:grid-cols-[260px,1fr] gap-4">
+
+                <!-- HERO -->
+                <div class="bg-gradient-to-b from-slate-900 to-slate-950 rounded-2xl border border-slate-700 overflow-hidden relative">
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_0_0,rgba(246,224,94,.35),transparent_55%),radial-gradient(circle_at_100%_100%,rgba(15,23,42,.8),transparent_55%)]"></div>
+                    <div class="relative p-4 h-full flex flex-col">
+                        <p class="text-[11px] font-semibold tracking-[0.15em] text-hw-gold-deep mb-2 uppercase">
+                            Current Status
+                        </p>
+                        <h2 id="career-status-title" class="font-display text-2xl leading-tight mb-3">
+                            Rising Star
+                        </h2>
+
+                        <div class="text-[11px] text-slate-200 leading-relaxed mb-3">
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-semibold">XP&nbsp;</span>
+                                <span id="career-xp-current" class="font-semibold">850</span>
+                                <span class="mx-0.5">/</span>
+                                <span id="career-xp-next">1200</span>
+                            </div>
+                            <div>next level</div>
+                        </div>
+
+                        <div class="h-1.5 w-full bg-slate-900/80 rounded-full overflow-hidden mb-3">
+                            <div id="career-xp-bar"
+                                 class="h-full bg-gradient-to-r from-hw-gold-deep to-hw-gold"
+                                 style="width:70%;"></div>
+                        </div>
+
+                        <p id="career-next-milestone" class="text-[11px] text-slate-200 mb-4">
+                            Next Milestone: First Feature Film Role
+                        </p>
+
+                        <div class="mt-auto text-[11px] text-slate-300">
+                            <p class="font-semibold mb-1">Tip</p>
+                            <p>Story‑driven choices in missions give more XP than random guessing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RADAR -->
+                <div>
+                    <h3 class="text-sm font-semibold mb-2">Performance Metrics</h3>
+                    <div class="bg-[#171c29] rounded-2xl border border-slate-700 p-3">
+                        <div id="radar-chart" class="w-full h-64"></div>
+                    </div>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-4">
-                <!-- Actor -->
-                <div id="role-card-actor" class="hw-card-hover bg-gradient-to-br from-gray-800 to-gray-900
-                            rounded-xl p-4 border border-hw-gold
-                            shadow-[0_0_15px_rgba(212,175,55,0.15)]
-                            relative overflow-hidden group cursor-pointer">
-                    <div class="absolute top-0 right-0 p-3">
-                        <i class="fa-solid fa-masks-theater text-hw-gold text-2xl
-                                  opacity-80 group-hover:scale-110 transition-transform"></i>
+            <!-- LATEST TROPHIES -->
+            <section class="space-y-3">
+                <h3 class="text-sm font-semibold">Latest Trophies</h3>
+                <div class="flex gap-3 overflow-x-auto pb-1 -mx-1 px-1 text-[11px]">
+                    <button data-trophy-short="risingStar"
+                            class="shrink-0 w-24 flex flex-col items-center gap-1">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-b from-slate-600 to-slate-900
+                                    border-2 border-hw-gold-deep flex items-center justify-center relative">
+                            <i class="fa-solid fa-star text-hw-gold-deep text-xl"></i>
+                            <span class="absolute -bottom-1 px-1.5 py-0.5 bg-hw-red text-[9px] rounded-full font-bold">
+                                NEW
+                            </span>
+                        </div>
+                        <span class="text-center text-slate-200">Rising Star</span>
+                    </button>
+
+                    <button data-trophy-short="firstCut"
+                            class="shrink-0 w-24 flex flex-col items-center gap-1">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-b from-slate-700 to-slate-950
+                                    border-2 border-slate-500 flex items-center justify-center">
+                            <i class="fa-solid fa-film text-slate-300 text-xl"></i>
+                        </div>
+                        <span class="text-center text-slate-300">First Cut</span>
+                    </button>
+
+                    <button data-trophy-short="bestActor"
+                            class="shrink-0 w-24 flex flex-col items-center gap-1 opacity-60">
+                        <div class="w-14 h-14 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center">
+                            <i class="fa-solid fa-award text-slate-400 text-xl"></i>
+                        </div>
+                        <span class="text-center text-slate-400">Best Actor</span>
+                    </button>
+
+                    <button data-trophy-short="directorsChair"
+                            class="shrink-0 w-24 flex flex-col items-center gap-1 opacity-60">
+                        <div class="w-14 h-14 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center">
+                            <i class="fa-solid fa-clapperboard text-slate-400 text-xl"></i>
+                        </div>
+                        <span class="text-center text-slate-400">Director's Chair</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- PATH + MISSION + VIP -->
+            <section class="grid lg:grid-cols-[260px,1fr] gap-4 items-start">
+
+                <!-- PATH -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm font-semibold leading-tight">
+                            Choose<br/>Your Path
+                        </div>
+                        <button id="btn-view-all-roles"
+                                class="text-xs text-hw-gold-deep">
+                            View All
+                        </button>
                     </div>
-                    <div class="relative z-10">
-                        <h3 class="text-xl font-display font-bold text-white mb-1">Actor</h3>
-                        <p class="text-xs text-gray-400 mb-4 line-clamp-2">
-                            Master emotions, expressions, and body language to steal the scene.
-                        </p>
-                        <div class="flex items-center gap-3 mb-3">
+
+                    <!-- Actor -->
+                    <div id="role-actor-card"
+                         class="bg-gradient-to-b from-[#181a22] to-[#1e2028] rounded-xl border border-hw-gold-deep shadow-lg overflow-hidden cursor-pointer">
+                        <div class="p-3 flex gap-3">
+                            <div class="w-9 h-9 rounded-full bg-[#10121a] flex items-center justify-center border border-hw-gold-deep">
+                                <i class="fa-solid fa-masks-theater text-hw-gold-deep"></i>
+                            </div>
                             <div class="flex-1">
-                                <div class="flex justify-between text-[10px] text-gray-400 mb-1">
-                                    <span>Progress</span>
-                                    <span id="role-actor-progress-label" class="text-hw-gold">65%</span>
-                                </div>
-                                <div class="h-1.5 w-full bg-gray-700 rounded-full overflow-hidden">
-                                    <div id="role-actor-progress-bar" class="h-full bg-hw-gold" style="width:65%;"></div>
+                                <p class="text-xs text-slate-300">Actor</p>
+                                <p class="text-[11px] text-slate-400 leading-snug">
+                                    Master emotions, reactions and timing to steal the scene.
+                                </p>
+
+                                <div class="mt-2">
+                                    <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+                                        <span>Progress</span>
+                                        <span id="role-actor-progress-label" class="text-hw-gold-deep">65%</span>
+                                    </div>
+                                    <div class="h-1.5 bg-slate-900 rounded-full overflow-hidden mb-2">
+                                        <div id="role-actor-progress-bar"
+                                             class="h-full bg-gradient-to-r from-hw-gold-deep to-hw-gold"
+                                             style="width:65%;"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <button id="continue-actor-btn" class="w-full py-2.5 bg-hw-gold text-black font-bold text-sm
-                                       rounded-lg hover:bg-yellow-400 transition-colors
-                                       flex items-center justify-center gap-2">
-                            <span>Continue Career</span>
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        <button id="btn-continue-actor"
+                                class="w-full text-xs font-semibold py-2.5 border-t border-slate-800 bg-gradient-to-r from-hw-gold-deep to-hw-gold text-black">
+                            Continue Actor Career
+                        </button>
+                    </div>
+
+                    <!-- secondary roles -->
+                    <div class="grid grid-cols-2 gap-3 text-[11px]">
+                        <button id="role-director-card"
+                                class="bg-hw-card rounded-xl border border-slate-700 px-3 py-3 text-left">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-semibold text-slate-100">Director</span>
+                                <i class="fa-solid fa-video text-slate-400 text-xs"></i>
+                            </div>
+                            <p class="text-slate-400 mb-2 leading-snug">Vision, framing, coverage.</p>
+                            <div class="h-1 bg-slate-800 rounded-full">
+                                <div id="role-director-progress-bar" class="h-full bg-sky-400" style="width:30%;"></div>
+                            </div>
+                            <p id="role-director-progress-label" class="mt-1 text-slate-400">30%</p>
+                        </button>
+
+                        <button id="role-writer-card"
+                                class="bg-hw-card rounded-xl border border-slate-700 px-3 py-3 text-left">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-semibold text-slate-100">Writer</span>
+                                <i class="fa-solid fa-pen-nib text-slate-400 text-xs"></i>
+                            </div>
+                            <p class="text-slate-400 mb-2 leading-snug">Dialogue & story beats.</p>
+                            <div class="h-1 bg-slate-800 rounded-full">
+                                <div id="role-writer-progress-bar" class="h-full bg-indigo-400" style="width:12%;"></div>
+                            </div>
+                            <p id="role-writer-progress-label" class="mt-1 text-slate-400">12%</p>
+                        </button>
+                    </div>
+
+                    <button id="role-producer-card"
+                            class="bg-hw-card rounded-xl border border-slate-700 px-3 py-3 text-left text-[11px]">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="font-semibold text-slate-100">Producer</span>
+                            <i class="fa-solid fa-sack-dollar text-slate-400 text-xs"></i>
+                        </div>
+                        <p class="text-slate-400 mb-2 leading-snug">Budgets, casting and risk.</p>
+                        <div class="h-1 bg-slate-800 rounded-full">
+                            <div id="role-producer-progress-bar" class="h-full bg-emerald-400" style="width:5%;"></div>
+                        </div>
+                        <p id="role-producer-progress-label" class="mt-1 text-slate-400">5%</p>
+                    </button>
+
+                    <!-- VIP -->
+                    <div class="bg-hw-card rounded-2xl border border-slate-700 px-4 py-4 text-xs">
+                        <h3 class="text-sm font-semibold mb-1">VIP Access</h3>
+                        <p class="text-slate-300 mb-3">
+                            Unlock extra missions, advanced analytics and cosmetic items.
+                        </p>
+                        <button id="btn-vip"
+                                class="w-full hw-btn-primary py-2.5 rounded-lg text-xs font-semibold">
+                            Learn more
                         </button>
                     </div>
                 </div>
 
-                <!-- Director -->
-                <div id="role-card-director" class="hw-card-hover bg-gray-900 rounded-xl p-4 border border-gray-800
-                            relative overflow-hidden group opacity-90 cursor-pointer">
-                    <div class="absolute top-0 right-0 p-3">
-                        <i class="fa-solid fa-video text-gray-600 text-2xl
-                                  group-hover:text-hw-red transition-colors"></i>
+                <!-- MISSION -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-sm font-semibold">Active Mission</h3>
+                        <button id="btn-mission-help"
+                                class="w-7 h-7 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-[11px] text-slate-200">
+                            ?
+                        </button>
                     </div>
-                    <div class="relative z-10">
-                        <h3 class="text-lg font-display font-bold text-white mb-1">Director</h3>
-                        <p class="text-xs text-gray-400 mb-4">
-                            Control the vision, camera angles, and editing flow.
-                        </p>
-                        <div class="flex items-center gap-2">
-                            <div class="h-1.5 flex-1 bg-gray-800 rounded-full overflow-hidden">
-                                <div id="role-director-progress-bar" class="h-full bg-hw-red" style="width:30%;"></div>
+
+                    <div class="bg-hw-card rounded-2xl border border-slate-700 overflow-hidden">
+                        <div class="px-4 py-3 border-b border-slate-700 flex items-center justify-between">
+                            <div>
+                                <p id="mission-role-label" class="text-[11px] uppercase tracking-[0.15em] text-hw-gold-deep font-semibold">
+                                    Actor · Scene 1
+                                </p>
+                                <p id="mission-title" class="text-sm font-semibold">
+                                    The Emotional Response
+                                </p>
                             </div>
-                            <span id="role-director-progress-label" class="text-[10px] text-gray-500">30%</span>
+                            <p id="mission-step-label" class="text-[11px] text-slate-300">
+                                Step 1 / 3
+                            </p>
+                        </div>
+
+                        <div class="p-4 space-y-4">
+                            <p id="mission-scenario" class="text-sm text-slate-200 leading-relaxed">
+                                Scenario text here…
+                            </p>
+
+                            <div class="rounded-xl overflow-hidden border border-slate-700">
+                                <div class="h-40 sm:h-52 w-full relative">
+                                    <img id="mission-image"
+                                         src="https://storage.googleapis.com/uxpilot-auth.appspot.com/65aed623be-867756f0878283bfd724.png"
+                                         alt="scene" class="w-full h-full object-cover">
+                                    <div class="absolute bottom-2 right-2 bg-black/60 text-[10px] px-2 py-1 rounded-full text-slate-100">
+                                        <i class="fa-solid fa-eye mr-1 text-[9px]"></i>Visual context
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="mission-options" class="space-y-2"></div>
+
+                            <p id="mission-hint" class="text-[11px] text-hw-gold-deep hw-hidden"></p>
+                            <p id="mission-feedback" class="text-[11px] text-slate-200 hw-hidden"></p>
+                        </div>
+
+                        <div class="px-4 py-3 border-t border-slate-700 flex gap-3">
+                            <button id="btn-hint"
+                                    class="flex-1 py-2.5 rounded-lg border border-slate-600 bg-slate-800 text-xs font-semibold text-slate-100">
+                                Hint (-50 XP)
+                            </button>
+                            <button id="btn-confirm"
+                                    class="flex-[1.6] py-2.5 rounded-lg hw-btn-primary text-xs font-semibold">
+                                Confirm Choice
+                            </button>
                         </div>
                     </div>
                 </div>
-
-                <!-- Writer & Producer -->
-                <div class="grid grid-cols-2 gap-4">
-                    <div id="role-card-writer" class="hw-card-hover bg-gray-900 rounded-xl p-4 border border-gray-800
-                                flex flex-col justify-between h-32 cursor-pointer">
-                        <div class="flex justify-between items-start">
-                            <i class="fa-solid fa-pen-nib text-gray-500"></i>
-                            <span id="role-writer-progress-label" class="text-[10px] text-gray-500">12%</span>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-white text-sm">Writer</h3>
-                            <div class="h-1 w-full bg-gray-800 rounded-full mt-2">
-                                <div id="role-writer-progress-bar" class="h-full bg-blue-500" style="width:12%;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="role-card-producer" class="hw-card-hover bg-gray-900 rounded-xl p-4 border border-gray-800
-                                flex flex-col justify-between h-32 cursor-pointer">
-                        <div class="flex justify-between items-start">
-                            <i class="fa-solid fa-sack-dollar text-gray-500"></i>
-                            <span id="role-producer-progress-label" class="text-[10px] text-gray-500">5%</span>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-white text-sm">Producer</h3>
-                            <div class="h-1 w-full bg-gray-800 rounded-full mt-2">
-                                <div id="role-producer-progress-bar" class="h-full bg-green-500" style="width:5%;"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+            </section>
         </section>
 
-        <!-- CURRENT MISSION -->
-        <section id="active-mission" class="mt-4">
-            <div class="flex justify-between items-center mb-2">
-                <h2 class="text-lg font-bold text-white">
-                    Current Mission: <span id="mission-role-label">Actor</span>
-                </h2>
-                <button id="mission-help-btn" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center
-                               border border-gray-600 text-gray-400">
-                    <i class="fa-solid fa-question text-xs"></i>
-                </button>
-            </div>
-
-            <div class="bg-gray-800 rounded-2xl overflow-hidden border border-gray-700 shadow-xl">
-                <!-- header -->
-                <div class="bg-gray-900 p-4 border-b border-gray-700 flex justify-between items-center">
-                    <div>
-                        <span id="mission-progress-label" class="text-xs text-hw-gold font-bold uppercase tracking-wider">
-                            Scene 1 / 3
-                        </span>
-                        <h3 id="mission-title" class="text-sm font-bold text-white mt-0.5">
-                            The Emotional Response
-                        </h3>
-                    </div>
-                </div>
-
-                <!-- content -->
-                <div class="p-5">
-                    <p id="mission-scenario" class="text-sm text-gray-300 leading-relaxed mb-4">
-                        <span class="text-hw-gold font-bold">Scenario:</span>
-                        Your character just discovered their long-lost brother is actually the villain...
+        <!-- QUIZ -->
+        <section id="view-quiz" class="space-y-5 hw-hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-yellow-400"></i>
+                        Quiz
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                        Fast questions for micro‑practice between missions.
                     </p>
-
-                    <div class="h-40 w-full rounded-lg overflow-hidden mb-5 relative group">
-                        <img id="mission-image" class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/65aed623be-867756f0878283bfd724.png" alt="dramatic movie scene close up">
-                        <div class="absolute bottom-2 right-2 bg-black/60 px-2 py-1 rounded
-                                    text-[10px] text-white backdrop-blur-sm">
-                            <i class="fa-solid fa-eye mr-1"></i> Visual Context
-                        </div>
-                    </div>
-
-                    <div id="mission-options" class="space-y-3">
-                        <!-- JS -->
-                    </div>
-
-                    <p id="mission-hint-text" class="text-xs text-hw-gold mt-4 hw-hidden"></p>
-                    <p id="mission-feedback-text" class="text-xs text-gray-300 mt-2 hw-hidden"></p>
                 </div>
-
-                <!-- footer -->
-                <div class="p-4 bg-gray-900 border-t border-gray-700 flex gap-3">
-                    <button id="hint-btn" class="flex-1 py-3 rounded-lg bg-gray-800 text-gray-300
-                                   font-bold text-sm border border-gray-600">
-                        Hint (-50 XP)
-                    </button>
-                    <button id="confirm-btn" class="flex-[2] py-3 rounded-lg hw-btn-primary text-white
-                                   font-bold text-sm shadow-lg">
-                        Confirm Choice
-                    </button>
+                <div class="text-[11px] bg-slate-900 border border-slate-700 rounded-full px-3 py-1">
+                    Streak:
+                    <span id="quiz-streak" class="text-emerald-400 font-semibold">0</span>
                 </div>
             </div>
-        </section>
 
-        <!-- STATS -->
-        <section id="stats-overview" class="mt-6">
-            <h2 class="text-lg font-bold text-white mb-4">Performance Metrics</h2>
-            <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
-                <div id="radar-chart-container" class="h-64 w-full"></div>
+            <div class="bg-hw-card rounded-xl border border-slate-700 px-3 py-2 flex justify-between items-center text-[11px]">
+                <div class="flex gap-2">
+                    <button class="quiz-mode-btn px-3 py-1.5 rounded-full bg-slate-900 text-hw-gold-deep border border-hw-gold-deep" data-mode="all">
+                        All
+                    </button>
+                    <button class="quiz-mode-btn px-3 py-1.5 rounded-full bg-slate-800 text-slate-200 border border-slate-700" data-mode="acting">
+                        Acting
+                    </button>
+                    <button class="quiz-mode-btn px-3 py-1.5 rounded-full bg-slate-800 text-slate-200 border border-slate-700" data-mode="directing">
+                        Directing
+                    </button>
+                </div>
+                <button id="quiz-reset" class="text-slate-400 hover:text-red-400 flex items-center gap-1">
+                    <i class="fa-solid fa-rotate-left text-[10px]"></i> Reset
+                </button>
             </div>
-        </section>
 
-        <!-- LATEST TROPHIES CAROUSEL -->
-        <section id="rewards" class="mt-6 mb-4">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-lg font-bold text-white">Latest Trophies</h2>
-            </div>
-            <div class="flex gap-4 overflow-x-auto pb-2 -mx-2 px-2 snap-x">
-                <button data-trophy-id="risingStar" class="trophy-btn snap-center shrink-0 w-24 flex flex-col items-center gap-2">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-b from-gray-700 to-gray-800
-                                border-2 border-hw-gold flex items-center justify-center shadow-lg relative">
-                        <i class="fa-solid fa-star text-hw-gold text-2xl drop-shadow-md"></i>
-                        <div class="absolute -bottom-1 bg-hw-red text-white text-[9px] px-1.5 py-0.5
-                                    rounded-full font-bold">
-                            NEW
+            <div class="bg-hw-card rounded-2xl border border-slate-700 overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-700 flex justify-between items-center text-xs">
+                    <div>
+                        <p id="quiz-topic" class="text-hw-gold-deep font-semibold">Topic</p>
+                        <p id="quiz-difficulty" class="text-slate-300 mt-0.5">
+                            Difficulty: Easy
+                        </p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-slate-400">Question</p>
+                        <p id="quiz-counter" class="font-semibold">1 / 5</p>
+                    </div>
+                </div>
+
+                <div class="px-4 pt-3 pb-1 flex items-center justify-between text-[11px]">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-slate-400 text-xs"></i>
+                        <div class="w-28 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="quiz-timer-bar"
+                                 class="h-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-red-500"
+                                 style="width:100%;"></div>
                         </div>
                     </div>
-                    <span class="text-[10px] text-center text-gray-400 font-medium leading-tight">
-                        Rising<br>Star
-                    </span>
-                </button>
-                <button data-trophy-id="firstCut" class="trophy-btn snap-center shrink-0 w-24 flex flex-col items-center gap-2">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-b from-gray-700 to-gray-800
-                                border-2 border-gray-600 flex items-center justify-center shadow-lg opacity-80">
-                        <i class="fa-solid fa-film text-gray-400 text-2xl"></i>
-                    </div>
-                    <span class="text-[10px] text-center text-gray-500 font-medium leading-tight">
-                        First<br>Cut
-                    </span>
-                </button>
-                <button data-trophy-id="bestActor" class="trophy-btn snap-center shrink-0 w-24 flex flex-col items-center gap-2">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-b from-gray-700 to-gray-800
-                                border-2 border-gray-600 flex items-center justify-center shadow-lg
-                                opacity-50 grayscale">
-                        <i class="fa-solid fa-award text-gray-400 text-2xl"></i>
-                    </div>
-                    <span class="text-[10px] text-center text-gray-600 font-medium leading-tight">
-                        Best<br>Actor
-                    </span>
-                </button>
-                <button data-trophy-id="directorsChair" class="trophy-btn snap-center shrink-0 w-24 flex flex-col items-center gap-2">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-b from-gray-700 to-gray-800
-                                border-2 border-gray-600 flex items-center justify-center shadow-lg
-                                opacity-50 grayscale">
-                        <i class="fa-solid fa-clapperboard text-gray-400 text-2xl"></i>
-                    </div>
-                    <span class="text-[10px] text-center text-gray-600 font-medium leading-tight">
-                        Director's<br>Chair
-                    </span>
-                </button>
+                    <p class="text-slate-300">
+                        Time left:
+                        <span id="quiz-time-left" class="font-semibold">15</span>s
+                    </p>
+                </div>
+
+                <div class="px-4 py-3 space-y-3">
+                    <p id="quiz-question" class="text-sm text-slate-200">
+                        Question text…
+                    </p>
+                    <div id="quiz-options" class="space-y-2"></div>
+                    <p id="quiz-feedback" class="text-[11px] text-slate-200 hw-hidden"></p>
+                </div>
+
+                <div class="px-4 py-3 border-t border-slate-700 flex gap-3">
+                    <button id="quiz-skip"
+                            class="flex-1 py-2.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-semibold">
+                        Skip
+                    </button>
+                    <button id="quiz-next"
+                            class="flex-[1.6] py-2.5 rounded-lg hw-btn-primary text-xs font-semibold">
+                        Check Answer
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-3 text-[11px]">
+                <div class="bg-hw-card rounded-xl border border-slate-700 px-3 py-3 text-center">
+                    <p class="text-slate-400 mb-1">Accuracy</p>
+                    <p id="quiz-accuracy" class="text-hw-gold-deep text-xl font-semibold">0%</p>
+                </div>
+                <div class="bg-hw-card rounded-xl border border-slate-700 px-3 py-3 text-center">
+                    <p class="text-slate-400 mb-1">Best Streak</p>
+                    <p id="quiz-best-streak" class="text-sky-400 text-xl font-semibold">0</p>
+                </div>
+                <div class="bg-hw-card rounded-xl border border-slate-700 px-3 py-3 text-center">
+                    <p class="text-slate-400 mb-1">Total Questions</p>
+                    <p id="quiz-total" class="text-emerald-400 text-xl font-semibold">0</p>
+                </div>
             </div>
         </section>
 
-        <!-- VIP INFO -->
-        <section class="bg-hw-card rounded-2xl border border-gray-800 p-4 mb-6">
-            <h3 class="text-sm font-bold mb-2">VIP Access</h3>
-            <p class="text-xs text-gray-300 mb-3">
-                VIP unlocks extra missions, advanced analytics and cosmetic items.
-            </p>
-            <button id="vip-upgrade-btn" class="w-full py-2.5 bg-gradient-to-r from-hw-red to-red-600 text-white
-                           rounded-lg text-xs font-semibold">
-                Learn more
-            </button>
+        <!-- TROPHIES FULL -->
+        <section id="view-trophies" class="space-y-5 hw-hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-hw-gold-deep"></i>
+                        Trophies
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                        All badges in this demo.
+                    </p>
+                </div>
+                <div class="text-[11px] text-slate-400 text-right">
+                    Total:
+                    <span id="trophies-total" class="text-slate-100 font-semibold">0</span><br/>
+                    Unlocked:
+                    <span id="trophies-unlocked" class="text-emerald-400 font-semibold">0</span>
+                </div>
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 text-[11px]">
+                <button class="trophy-filter px-3 py-1.5 rounded-full bg-slate-900 text-hw-gold-deep border border-hw-gold-deep" data-filter="all">
+                    All
+                </button>
+                <button class="trophy-filter px-3 py-1.5 rounded-full bg-slate-800 text-slate-100 border border-slate-700" data-filter="career">
+                    Career
+                </button>
+                <button class="trophy-filter px-3 py-1.5 rounded-full bg-slate-800 text-slate-100 border border-slate-700" data-filter="quiz">
+                    Quiz
+                </button>
+                <button class="trophy-filter px-3 py-1.5 rounded-full bg-slate-800 text-slate-100 border border-slate-700" data-filter="special">
+                    Special
+                </button>
+            </div>
+
+            <div id="trophies-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-[11px]"></div>
         </section>
 
-    </section>
-</div>
+        <!-- SETTINGS -->
+        <section id="view-settings" class="space-y-5 hw-hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-gear text-slate-300"></i>
+                        Settings
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                        Customise how the prototype feels on your device.
+                    </p>
+                </div>
+                <div class="text-[11px] text-slate-400 text-right">
+                    Version<br/>
+                    <span class="text-slate-100 font-semibold">0.9.0</span>
+                </div>
+            </div>
 
-<!-- BOTTOM POPUP -->
-<div id="info-popup" class="max-w-md mx-auto px-4 pb-6 hw-hidden">
-    <div class="bg-hw-card rounded-2xl border border-gray-700 p-4">
-        <div class="flex justify-between items-start mb-2">
-            <h3 id="popup-title" class="text-sm font-bold"></h3>
-            <button id="popup-close" class="text-gray-400 hover:text-white text-xs">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-        <div id="popup-body" class="text-xs text-gray-200 space-y-2"></div>
+            <div class="bg-hw-card rounded-2xl border border-slate-700 p-4 space-y-3 text-[11px]">
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold">Sound effects</p>
+                        <p class="text-slate-400">
+                            Subtle taps and rewards. (Simulated only.)
+                        </p>
+                    </div>
+                    <button class="settings-toggle toggle-pill w-11 h-6 rounded-full bg-emerald-500 flex items-center px-0.5" data-setting="sound">
+                        <div class="toggle-thumb w-5 h-5 rounded-full bg-white shadow translate-x-5"></div>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold">Haptic hints</p>
+                        <p class="text-slate-400">
+                            Short vibrations on key actions (concept only).
+                        </p>
+                    </div>
+                    <button class="settings-toggle toggle-pill w-11 h-6 rounded-full bg-emerald-500 flex items-center px-0.5" data-setting="haptics">
+                        <div class="toggle-thumb w-5 h-5 rounded-full bg-white shadow translate-x-5"></div>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold">Reduced motion</p>
+                        <p class="text-slate-400">
+                            Fewer subtle animations for low‑power devices.
+                        </p>
+                    </div>
+                    <button class="settings-toggle toggle-pill w-11 h-6 rounded-full bg-slate-600 flex items-center px-0.5" data-setting="motion">
+                        <div class="toggle-thumb w-5 h-5 rounded-full bg-white shadow"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-hw-card rounded-2xl border border-slate-700 p-4 space-y-3 text-[11px]">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-11 h-11 rounded-full overflow-hidden border border-slate-600">
+                            <img id="settings-avatar"
+                                 src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg"
+                                 alt="Profile" class="w-full h-full object-cover">
+                        </div>
+                        <button id="btn-change-avatar"
+                                class="absolute inset-0 flex items-end justify-center text-[9px] text-slate-100
+                                       bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 hover:opacity-100 rounded-full">
+                            <span class="bg-black/80 px-2 py-0.5 rounded-full flex items-center gap-1">
+                                <i class="fa-solid fa-camera text-[8px]"></i> Change
+                            </span>
+                        </button>
+                        <input type="file" id="avatar-input" accept="image/*" class="hidden">
+                    </div>
+
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center">
+                            <p class="text-sm font-semibold">You</p>
+                            <p id="settings-title" class="text-xs text-hw-gold-deep font-semibold">
+                                Rising Star
+                            </p>
+                        </div>
+                        <p class="text-slate-300">
+                            Level <span id="settings-level">12</span> · XP
+                            <span id="settings-xp">2450</span>
+                        </p>
+                    </div>
+                </div>
+
+                <button id="btn-reset-demo"
+                        class="w-full mt-1 py-2 text-xs rounded-lg border border-red-500/80 text-red-300 bg-red-900/20">
+                    Reset demo progress
+                </button>
+                <p class="text-[10px] text-slate-500">
+                    Avatar is stored only in this tab (Base64) and resets after refresh.
+                </p>
+            </div>
+
+            <div class="bg-hw-card rounded-2xl border border-slate-700 p-4 text-[11px] text-slate-300 space-y-2">
+                <p class="font-semibold text-slate-100">About this prototype</p>
+                <p>
+                    HollyWin explores how a film‑career trainer could look and feel on iPad.
+                    No accounts, no payments, no back‑end – just UX.
+                </p>
+                <p class="text-slate-500">
+                    Use it as a sandbox: tap around, imagine real data plugged in.
+                </p>
+            </div>
+        </section>
+
     </div>
 </div>
 
 <script>
     // ---------- STATE ----------
-    const appState = {
-        currentView: 'career',
+    const state = {
+        view: 'career',
         xp: 2450,
-        level: 12,
         xpToNext: 1200,
         xpCurrent: 850,
-        roles: {
-            actor: { progress: 65 },
-            director: { progress: 30 },
-            writer: { progress: 12 },
-            producer: { progress: 5 }
-        },
-        currentRole: 'actor',
-        missions: {
-            actor: [
-                {
-                    title: 'The Emotional Response',
-                    scenario:
-                        'Your character just discovered their long-lost brother is actually the villain. The camera is zooming in for a close-up. What is the most appropriate reaction?',
-                    options: [
-                        'Scream in rage and attack immediately.',
-                        'Subtle shock, disbelief turning to tears.',
-                        'Laugh hysterically and applaud.'
-                    ],
-                    correctIndex: 1,
-                    hint: 'For a dramatic close-up, nuanced internal emotion is stronger than pure shouting.',
-                    image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/65aed623be-867756f0878283bfd724.png'
-                },
-                {
-                    title: 'Hold the Mask',
-                    scenario:
-                        'At a glamorous party, your character learns about a betrayal but must hide it in front of everyone. How do you play it?',
-                    options: [
-                        'Instantly shout and confront in front of everyone.',
-                        'Keep smiling, eyes slightly glassy, voice a bit shaky.',
-                        'Leave the party without saying a word to anyone.'
-                    ],
-                    correctIndex: 1,
-                    hint: 'Контраст внешнего спокойствия и внутреннего шока — классика драм.',
-                    image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/ad6a2bc6c2-742b324b9a53d2ff81cc.png'
-                },
-                {
-                    title: 'Silent Breakdown',
-                    scenario:
-                        'Your character is alone after a huge loss. There is no dialogue. What is most powerful?',
-                    options: [
-                        'Throw objects around and scream non-stop.',
-                        'Sit in silence, small physical tremors, one controlled breakdown moment.',
-                        'Immediately fall asleep to show emotional exhaustion.'
-                    ],
-                    correctIndex: 1,
-                    hint: 'Наградные сцены строятся на сдержанности и одном мощном эмоциональном выбросе.',
-                    image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/65aed623be-867756f0878283bfd724.png'
-                }
-            ]
-        },
+        level: 12,
+        radar: [39, 28, 8, 7, 28, 39],
+        roles: { actor:65, director:30, writer:12, producer:5 },
+        missions: [
+            {
+                title: 'The Emotional Response',
+                scenario:
+                    'Your character just discovered their long‑lost brother is actually the villain. The camera is closing in for a tight close‑up. What is the most appropriate reaction?',
+                options: [
+                    'Scream in rage and attack immediately.',
+                    'Subtle shock, disbelief turning to tears.',
+                    'Laugh hysterically and applaud.'
+                ],
+                correct: 1,
+                hint: 'For a dramatic close‑up, small internal shifts usually feel more powerful than full shouting.',
+                image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/65aed623be-867756f0878283bfd724.png'
+            },
+            {
+                title: 'Hold the Mask',
+                scenario:
+                    'At a glamorous party, your character learns about a betrayal but must hide it in front of everyone. How do you play it?',
+                options: [
+                    'Immediately confront the betrayer in front of the whole party.',
+                    'Keep smiling, but the eyes glass over and the voice tightens slightly.',
+                    'Leave the party without saying a word.'
+                ],
+                correct: 1,
+                hint: 'Contrast between social mask and inner storm is often more cinematic than an open outburst.',
+                image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/ad6a2bc6c2-742b324b9a53d2ff81cc.png'
+            },
+            {
+                title: 'Silent Breakdown',
+                scenario:
+                    'After the worst night of their life, your character is finally alone. There is no dialogue. What plays best on camera?',
+                options: [
+                    'Throw objects across the room and scream for the entire beat.',
+                    'Try to hold it together, then allow one controlled breakdown moment.',
+                    'Lie down and fall asleep instantly.'
+                ],
+                correct: 1,
+                hint: 'Big emotions land stronger when they arrive after a visible attempt to stay composed.',
+                image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/65aed623be-867756f0878283bfd724.png'
+            }
+        ],
         missionIndex: 0,
-        selectedOption: null,
-        missionCompleted: false,
-        radarData: [39, 28, 8, 7, 28, 39],
-
-        // Quiz
-        quizQuestions: [],
-        quizIndex: 0,
-        quizSelected: null,
-        quizAnswered: false,
-        quizTimer: null,
-        quizTimeMax: 15,
-        quizTimeLeft: 15,
-        quizStats: {
-            answered: 0,
-            correct: 0,
-            streak: 0,
-            bestStreak: 0
+        missionSelected: null,
+        missionFinished: false,
+        quiz: {
+            mode: 'all',
+            questions: [],
+            index: 0,
+            selected: null,
+            answered: false,
+            timer: null,
+            timeMax: 15,
+            timeLeft: 15,
+            stats: { answered:0, correct:0, streak:0, bestStreak:0 }
         },
-        quizMode: 'all',
-
-        // Settings (in-memory only)
-        settings: {
-            sound: true,
-            haptics: true,
-            motion: false
-        },
-
-        // Profile avatar (data URL)
-        profileAvatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg'
+        settings: { sound:true, haptics:true, motion:false },
+        avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg'
     };
 
-    // ---------- ELEMENTS ----------
-    const nav = document.querySelector('nav');
-    const viewHome = document.getElementById('view-home');
-    const viewCareer = document.getElementById('view-career');
-    const viewQuiz = document.getElementById('view-quiz');
-    const viewAchievements = document.getElementById('view-achievements');
-    const viewSettings = document.getElementById('view-settings');
-
-    const xpBalanceEl = document.getElementById('xp-balance');
-    const careerXpLabel = document.getElementById('career-xp-label');
-    const careerXpBar = document.getElementById('career-xp-bar');
-
-    const missionRoleLabel = document.getElementById('mission-role-label');
-    const missionProgressLabel = document.getElementById('mission-progress-label');
-    const missionTitle = document.getElementById('mission-title');
-    const missionScenario = document.getElementById('mission-scenario');
-    const missionImage = document.getElementById('mission-image');
-    const missionOptionsContainer = document.getElementById('mission-options');
-    const missionHintText = document.getElementById('mission-hint-text');
-    const missionFeedbackText = document.getElementById('mission-feedback-text');
-    const hintBtn = document.getElementById('hint-btn');
-    const confirmBtn = document.getElementById('confirm-btn');
-
-    const homeGoCareerBtn = document.getElementById('home-go-career');
-
-    const roleCardActor = document.getElementById('role-card-actor');
-    const continueActorBtn = document.getElementById('continue-actor-btn');
-    const roleCardDirector = document.getElementById('role-card-director');
-    const roleCardWriter = document.getElementById('role-card-writer');
-    const roleCardProducer = document.getElementById('role-card-producer');
-
-    const radarContainerId = 'radar-chart-container';
-    const missionHelpBtn = document.getElementById('mission-help-btn');
-    const viewAllRolesBtn = document.getElementById('view-all-roles-btn');
-    const vipUpgradeBtn = document.getElementById('vip-upgrade-btn');
-    const trophyButtons = document.querySelectorAll('.trophy-btn');
-
-    const infoPopup = document.getElementById('info-popup');
-    const popupTitle = document.getElementById('popup-title');
-    const popupBody = document.getElementById('popup-body');
-    const popupClose = document.getElementById('popup-close');
-
-    // Quiz elements
-    const quizModeButtons = document.querySelectorAll('.quiz-mode-btn');
-    const quizResetBtn = document.getElementById('quiz-reset');
-    const quizCounter = document.getElementById('quiz-counter');
-    const quizMetaTopic = document.getElementById('quiz-meta-topic');
-    const quizMetaDifficulty = document.getElementById('quiz-meta-difficulty');
-    const quizTimerBar = document.getElementById('quiz-timer-bar');
-    const quizTimeLeftEl = document.getElementById('quiz-time-left');
-    const quizQuestionText = document.getElementById('quiz-question-text');
-    const quizOptionsContainer = document.getElementById('quiz-options');
-    const quizFeedback = document.getElementById('quiz-feedback');
-    const quizSkipBtn = document.getElementById('quiz-skip');
-    const quizNextBtn = document.getElementById('quiz-next');
-    const quizAccuracyEl = document.getElementById('quiz-accuracy');
-    const quizBestStreakEl = document.getElementById('quiz-best-streak');
-    const quizTotalAnsweredEl = document.getElementById('quiz-total-answered');
-    const quizStreakEl = document.getElementById('quiz-streak');
-
-    // Trophies
-    const trophiesHighlightInfoBtn = document.getElementById('trophies-highlight-info');
-    const trophiesHighlightProgress = document.getElementById('trophies-highlight-progress');
-    const trophiesHighlightLabel = document.getElementById('trophies-highlight-label');
-    const trophiesHighlightStatus = document.getElementById('trophies-highlight-status');
-    const trophiesGrid = document.getElementById('trophies-grid');
-    const trophiesTotal = document.getElementById('trophies-total');
-    const trophiesEarned = document.getElementById('trophies-earned');
-    const trophyFilterButtons = document.querySelectorAll('.trophy-filter');
-
-    // Settings
-    const settingsToggles = document.querySelectorAll('.settings-toggle');
-    const settingsLevelLabel = document.getElementById('settings-level-label');
-    const settingsXpLabel = document.getElementById('settings-xp-label');
-    const settingsCareerTitle = document.getElementById('settings-career-title');
-    const settingsResetProgressBtn = document.getElementById('settings-reset-progress');
-
-    // Avatar elements
-    const headerAvatarImg = document.getElementById('header-avatar');
-    const settingsAvatarImg = document.getElementById('settings-avatar');
-    const avatarChangeBtn = document.getElementById('avatar-change-btn');
-    const avatarFileInput = document.getElementById('avatar-file-input');
-
-    // ---------- VIEW SWITCH ----------
-    function setActiveView(view) {
-        appState.currentView = view;
-
-        viewHome.classList.add('hw-hidden');
-        viewCareer.classList.add('hw-hidden');
-        viewQuiz.classList.add('hw-hidden');
-        viewAchievements.classList.add('hw-hidden');
-        viewSettings.classList.add('hw-hidden');
-
-        if (view === 'home') viewHome.classList.remove('hw-hidden');
-        if (view === 'career') viewCareer.classList.remove('hw-hidden');
-        if (view === 'quiz') viewQuiz.classList.remove('hw-hidden');
-        if (view === 'achievements') viewAchievements.classList.remove('hw-hidden');
-        if (view === 'settings') viewSettings.classList.remove('hw-hidden');
-
-        [...nav.querySelectorAll('button[data-view]')].forEach(btn => {
-            if (btn.dataset.view === view) {
-                btn.classList.add('text-hw-gold', 'bg-gray-900', 'font-semibold');
-                btn.classList.remove('text-gray-400');
-            } else {
-                btn.classList.remove('text-hw-gold', 'bg-gray-900', 'font-semibold');
-                btn.classList.add('text-gray-400');
-            }
-        });
-
-        if (view === 'quiz') {
-            startQuizTimer();
-        } else {
-            stopQuizTimer();
-        }
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    nav.addEventListener('click', e => {
-        const btn = e.target.closest('button[data-view]');
-        if (!btn) return;
-        setActiveView(btn.dataset.view);
-    });
-
-    if (homeGoCareerBtn) {
-        homeGoCareerBtn.addEventListener('click', () => setActiveView('career'));
-    }
-
-    // ---------- POPUP ----------
-    function showPopup(title, htmlBody) {
-        popupTitle.textContent = title;
-        popupBody.innerHTML = htmlBody;
-        infoPopup.classList.remove('hw-hidden');
-        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-    }
-    popupClose.addEventListener('click', () => {
-        infoPopup.classList.add('hw-hidden');
-    });
-
-    // ---------- XP / CAREER ----------
-    function updateXP(delta) {
-        appState.xp = Math.max(0, appState.xp + delta);
-        appState.xpCurrent = Math.max(
-            0,
-            Math.min(appState.xpToNext, appState.xpCurrent + delta)
-        );
-        const pct = Math.round(appState.xpCurrent / appState.xpToNext * 100);
-        careerXpLabel.textContent =
-            `${appState.xpCurrent} / ${appState.xpToNext}`;
-        careerXpBar.style.width = pct + '%';
-        xpBalanceEl.textContent = appState.xp.toLocaleString('en-US');
-        settingsXpLabel.textContent = appState.xp.toLocaleString('en-US');
-
-        // Update highlight trophy progress (Rising Star)
-        const risingPct = Math.min(100, Math.round(appState.xp / 1500 * 100));
-        trophiesHighlightProgress.style.width = risingPct + '%';
-        trophiesHighlightLabel.textContent = risingPct + '%';
-    }
-
-    function applyRoleProgressUI() {
-        const {actor, director, writer, producer} = appState.roles;
-
-        document.getElementById('role-actor-progress-label').textContent =
-            actor.progress + '%';
-        document.getElementById('role-actor-progress-bar').style.width =
-            actor.progress + '%';
-
-        document.getElementById('role-director-progress-label').textContent =
-            director.progress + '%';
-        document.getElementById('role-director-progress-bar').style.width =
-            director.progress + '%';
-
-        document.getElementById('role-writer-progress-label').textContent =
-            writer.progress + '%';
-        document.getElementById('role-writer-progress-bar').style.width =
-            writer.progress + '%';
-
-        document.getElementById('role-producer-progress-label').textContent =
-            producer.progress + '%';
-        document.getElementById('role-producer-progress-bar').style.width =
-            producer.progress + '%';
-    }
-
-    // ---------- MISSIONS ----------
-    function renderMission() {
-        const role = appState.currentRole;
-        const missions = appState.missions[role];
-        const idx = appState.missionIndex;
-        if (!missions || !missions[idx]) return;
-        const m = missions[idx];
-
-        missionRoleLabel.textContent = role[0].toUpperCase() + role.slice(1);
-        missionProgressLabel.textContent = `Scene ${idx + 1} / ${missions.length}`;
-        missionTitle.textContent = m.title;
-        missionScenario.innerHTML =
-            `<span class="text-hw-gold font-bold">Scenario:</span> ${m.scenario}`;
-        missionImage.src = m.image;
-
-        missionOptionsContainer.innerHTML = '';
-        const letters = ['A','B','C','D','E'];
-
-        m.options.forEach((text, i) => {
-            const btn = document.createElement('button');
-            btn.className =
-                'mission-option w-full text-left p-3 rounded-lg border border-gray-600 ' +
-                'bg-gray-800/50 hover:bg-gray-700 hover:border-gray-500 ' +
-                'transition-all flex items-center gap-3 group';
-            btn.dataset.optionIndex = String(i);
-            btn.innerHTML = `
-                <div class="w-6 h-6 rounded-full border border-gray-500 flex items-center
-                            justify-center text-xs text-gray-400
-                            group-hover:border-hw-gold group-hover:text-hw-gold">
-                    ${letters[i] || '?'}
-                </div>
-                <span class="text-sm text-gray-200">${text}</span>
-            `;
-            missionOptionsContainer.appendChild(btn);
-        });
-
-        appState.selectedOption = null;
-        appState.missionCompleted = false;
-        missionHintText.classList.add('hw-hidden');
-        missionFeedbackText.classList.add('hw-hidden');
-        confirmBtn.textContent = 'Confirm Choice';
-    }
-
-    missionOptionsContainer.addEventListener('click', e => {
-        const btn = e.target.closest('.mission-option');
-        if (!btn || appState.missionCompleted) return;
-        appState.selectedOption = Number(btn.dataset.optionIndex);
-
-        [...missionOptionsContainer.querySelectorAll('.mission-option')]
-            .forEach(b => b.classList.remove('hw-option-selected'));
-        btn.classList.add('hw-option-selected');
-    });
-
-    function updateRadarAfterMission(correct) {
-        const delta = correct ? 3 : 1;
-        appState.radarData = appState.radarData.map((v, i) =>
-            (i === 0 || i === 1) ? v + delta : v
-        );
-        renderRadarChart();
-    }
-
-    confirmBtn.addEventListener('click', () => {
-        const role = appState.currentRole;
-        const missions = appState.missions[role];
-        const idx = appState.missionIndex;
-        const m = missions[idx];
-
-        if (appState.missionCompleted) {
-            if (idx < missions.length - 1) {
-                appState.missionIndex++;
-            } else {
-                appState.missionIndex = 0;
-            }
-            renderMission();
-            return;
-        }
-
-        if (appState.selectedOption === null) {
-            missionFeedbackText.textContent =
-                'Select an option before confirming.';
-            missionFeedbackText.classList.remove('hw-hidden');
-            return;
-        }
-
-        appState.missionCompleted = true;
-        const correct = appState.selectedOption === m.correctIndex;
-
-        const btns = [...missionOptionsContainer.querySelectorAll('.mission-option')];
-        btns.forEach((b, i) => {
-            b.classList.remove('hw-option-selected');
-            if (i === m.correctIndex) b.classList.add('hw-option-correct');
-            else if (i === appState.selectedOption) b.classList.add('hw-option-wrong');
-        });
-
-        if (correct) {
-            missionFeedbackText.textContent =
-                'Correct! This reaction matches the emotional tone of the scene.';
-            updateXP(120);
-        } else {
-            missionFeedbackText.textContent =
-                'Not quite. Think about the genre and intensity of a dramatic close-up.';
-            updateXP(30);
-        }
-        missionFeedbackText.classList.remove('hw-hidden');
-        updateRadarAfterMission(correct);
-
-        const r = appState.roles[role];
-        if (r) {
-            r.progress = Math.min(100, r.progress + (correct ? 6 : 2));
-            applyRoleProgressUI();
-        }
-
-        confirmBtn.textContent =
-            idx < missions.length - 1 ? 'Next Scene' : 'Restart Mission';
-    });
-
-    hintBtn.addEventListener('click', () => {
-        if (!missionHintText.classList.contains('hw-hidden')) return;
-        const role = appState.currentRole;
-        const missions = appState.missions[role];
-        const idx = appState.missionIndex;
-        const m = missions[idx];
-
-        missionHintText.textContent = 'Hint: ' + m.hint;
-        missionHintText.classList.remove('hw-hidden');
-        updateXP(-50);
-    });
-
-    roleCardActor.addEventListener('click', () => {
-        appState.currentRole = 'actor';
-        appState.missionIndex = 0;
-        renderMission();
-    });
-    continueActorBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        appState.currentRole = 'actor';
-        appState.missionIndex = 0;
-        renderMission();
-    });
-
-    roleCardDirector.addEventListener('click', () => {
-        showPopup('Director Career',
-            `<p>In the full app this would open Director missions about camera composition, transitions and pacing.</p>
-             <p class="mt-2 text-xs text-gray-400">Prototype keeps full design but only Actor path is playable.</p>`);
-    });
-    roleCardWriter.addEventListener('click', () => {
-        showPopup('Writer Career',
-            `<p>Here you would work on dialogue, structure and plot twists.</p>
-             <p class="mt-2 text-xs text-gray-400">This prototype focuses on the Actor mission loop.</p>`);
-    });
-    roleCardProducer.addEventListener('click', () => {
-        showPopup('Producer Career',
-            `<p>Full game would add budgets, casting and box office simulations.</p>
-             <p class="mt-2 text-xs text-gray-400">Design is kept, functionality is simulated via this popup.</p>`);
-    });
-
-    if (viewAllRolesBtn) {
-        viewAllRolesBtn.addEventListener('click', () => {
-            showPopup('All Career Paths',
-                `<p>Each path unlocks its own set of cinematic challenges.</p>
-                 <ul class="list-disc list-inside mt-2 text-xs text-gray-300 space-y-1">
-                     <li>Actor – emotions & reactions</li>
-                     <li>Director – camera & editing</li>
-                     <li>Writer – story & dialogue</li>
-                     <li>Producer – money & strategy</li>
-                 </ul>`);
-        });
-    }
-
-    missionHelpBtn.addEventListener('click', () => {
-        showPopup('Mission Help',
-            `<p>Think like a pro: consider shot type, genre and the internal arc of your character.</p>
-             <p class="mt-2 text-xs text-gray-400">
-                 In career mode, correct answers improve your metrics and unlock new milestones.
-             </p>`);
-    });
-
-    // ---------- RADAR ----------
-    function renderRadarChart() {
-        if (!window.Plotly) return;
-        const r = appState.radarData;
-        const theta = ['Emotion','Range','Editing','Finance','Rhythm','Emotion'];
-        Plotly.newPlot(
-            radarContainerId,
-            [{
-                type: 'scatterpolar',
-                r, theta,
-                fill: 'toself',
-                fillcolor: 'rgba(212, 175, 55, 0.2)',
-                line: {color: '#D4AF37'}
-            }],
-            {
-                polar: {
-                    radialaxis: {
-                        visible: true,
-                        range: [0, 60],
-                        tickfont: {size: 8, color: '#666'},
-                        gridcolor: '#333'
-                    },
-                    angularaxis: {
-                        tickfont: {size: 10, color: '#AAA'},
-                        gridcolor: '#333'
-                    },
-                    bgcolor: 'rgba(0,0,0,0)'
-                },
-                margin: {t: 20, r: 20, b: 20, l: 20},
-                paper_bgcolor: 'rgba(0,0,0,0)',
-                plot_bgcolor: 'rgba(0,0,0,0)',
-                showlegend: false,
-                height: 240
-            },
-            {displayModeBar: false, responsive: true}
-        );
-    }
-
-    // ---------- QUIZ DATA ----------
-    const ALL_QUIZ_QUESTIONS = [
+    const QUIZ_BANK = [
         {
             id: 'q1',
             mode: 'acting',
             topic: 'Acting · Emotion',
             difficulty: 'Easy',
             time: 15,
-            question: 'Close-up shot on a character who just heard devastating news. Which choice is most cinematic?',
+            question: 'Close‑up on a character who just heard devastating news. Which choice is most cinematic?',
             options: [
                 'Full screaming meltdown with big gestures.',
-                'Tear-filled eyes, almost no movement, controlled voice.',
-                'Turn away from camera and keep back to lens for entire beat.'
+                'Tear‑filled eyes, almost no movement, voice carefully controlled.',
+                'Turn away from camera and stay with back to lens.'
             ],
-            correctIndex: 1,
-            explanation: 'Close-ups favour small, controlled actions; the viewer reads emotion through micro-expressions.'
+            correct: 1,
+            explanation: 'Close‑ups favour micro‑expressions and controlled behaviour; the audience reads tiny shifts.'
         },
         {
             id: 'q2',
             mode: 'acting',
-            topic: 'Acting · Comedy',
-            difficulty: 'Medium',
-            time: 20,
-            question: 'In a comedy, your punchline lands flat on set. Best immediate reaction?',
+            topic: 'Acting · Reaction',
+            difficulty: 'Easy',
+            time: 12,
+            question: 'Your partner unexpectedly adds a new line. What is the strongest acting choice?',
             options: [
-                'Stop and ask the director to rewrite the scene.',
-                'Try a small improv variation that still respects the script.',
-                'Overact the line even bigger to force a laugh.'
+                'Break character and request another take.',
+                'Stay in character and react truthfully to the new line.',
+                'Ignore the line and continue with your original plan.'
             ],
-            correctIndex: 1,
-            explanation: 'Smart improv inside the scene boundaries is gold; you keep pace without hijacking production.'
+            correct: 1,
+            explanation: 'Being present and truthful to unexpected choices is the core of good screen acting.'
         },
         {
             id: 'q3',
             mode: 'directing',
-            topic: 'Directing · Camera',
-            difficulty: 'Easy',
+            topic: 'Directing · Coverage',
+            difficulty: 'Medium',
             time: 18,
-            question: 'Two characters argue quietly at a dinner table. What camera choice heightens tension?',
+            question: 'You have limited time for a dialogue scene. What coverage do you prioritise?',
             options: [
-                'Static wide shot with both visible head to toe.',
-                'Handheld close-ups that slightly push-in during key lines.',
-                'Drone shot circling the building from outside.'
+                'Only one stylised angle to keep it unique.',
+                'A wide, over‑the‑shoulders and close‑ups.',
+                'Just insert shots of props to imply emotion.'
             ],
-            correctIndex: 1,
-            explanation: 'Subtle handheld push-ins add tension without distracting from performances.'
+            correct: 1,
+            explanation: 'Solid coverage (wide + OTS + close‑ups) gives flexibility later in the edit.'
         },
         {
             id: 'q4',
             mode: 'directing',
-            topic: 'Directing · Coverage',
-            difficulty: 'Medium',
-            time: 20,
-            question: 'You have limited time. What coverage is most essential for an emotional dialogue scene?',
-            options: [
-                'Multiple artistic inserts of props.',
-                'Clean wide shot plus over-the-shoulders and close-ups.',
-                'Only one stylized angle to keep it unique.'
-            ],
-            correctIndex: 1,
-            explanation: 'Basic coverage ensures flexibility in the edit while still allowing emotional cutting.'
-        },
-        {
-            id: 'q5',
-            mode: 'acting',
-            topic: 'Acting · Reaction',
+            topic: 'Directing · Camera',
             difficulty: 'Easy',
-            time: 12,
-            question: 'Your co-star unexpectedly adds a line that changes the beat. Best reaction?',
+            time: 18,
+            question: 'Two characters argue quietly at a dinner table. What camera choice builds tension?',
             options: [
-                'Freeze, break character and ask to restart.',
-                'Stay in character and react truthfully to the new line.',
-                'Ignore the line and continue with original blocking.'
+                'Static wide shot showing the full table.',
+                'Handheld close‑ups with a slow push‑in during key lines.',
+                'A drone shot orbiting the building from outside.'
             ],
-            correctIndex: 1,
-            explanation: 'Staying present and truthful to unexpected choices is core to good screen acting.'
+            correct: 1,
+            explanation: 'Subtle handheld push‑ins increase intimacy and tension without pulling focus away from actors.'
         }
     ];
 
-    function loadQuizQuestionsForMode() {
-        if (appState.quizMode === 'all') {
-            appState.quizQuestions = [...ALL_QUIZ_QUESTIONS];
-        } else {
-            appState.quizQuestions = ALL_QUIZ_QUESTIONS.filter(q => q.mode === appState.quizMode);
-        }
-        appState.quizIndex = 0;
-    }
+    const TROPHIES = [
+        {id:'risingStar', title:'Rising Star', group:'career', rarity:'Common', unlocked:true,
+         description:'Earn 1,000 XP across missions and quizzes.', icon:'fa-star'},
+        {id:'firstCut', title:'First Cut', group:'career', rarity:'Common', unlocked:true,
+         description:'Finish your first full mission path.', icon:'fa-film'},
+        {id:'quizSpark', title:'Quiz Spark', group:'quiz', rarity:'Rare', unlocked:false,
+         description:'Answer 5 quiz questions correctly in a row.', icon:'fa-bolt'},
+        {id:'perfectionTake', title:'Perfection Take', group:'quiz', rarity:'Epic', unlocked:false,
+         description:'Reach 90% accuracy in quiz mode.', icon:'fa-award'},
+        {id:'festivalBuzz', title:'Festival Buzz', group:'special', rarity:'Legendary', unlocked:false,
+         description:'Prototype‑only badge for early testers.', icon:'fa-crown'}
+    ];
 
-    function renderQuizQuestion() {
-        if (!appState.quizQuestions.length) return;
-        const q = appState.quizQuestions[appState.quizIndex];
+    const $ = s => document.querySelector(s);
+    const $$ = s => Array.from(document.querySelectorAll(s));
 
-        quizCounter.textContent = `${appState.quizIndex + 1} / ${appState.quizQuestions.length}`;
-        quizMetaTopic.textContent = q.topic;
-        quizMetaDifficulty.textContent = `Difficulty: ${q.difficulty}`;
-        quizQuestionText.textContent = q.question;
-
-        quizOptionsContainer.innerHTML = '';
-        const letters = ['A', 'B', 'C', 'D'];
-
-        q.options.forEach((text, i) => {
-            const btn = document.createElement('button');
-            btn.className = 'quiz-option w-full text-left px-3 py-2 rounded-lg border border-gray-600 ' +
-                'bg-gray-800/70 hover:bg-gray-700 hover:border-gray-500 flex items-center gap-3 text-xs';
-            btn.dataset.index = String(i);
-            btn.innerHTML = `
-                <div class="w-6 h-6 rounded-full border border-gray-500 flex items-center justify-center text-[11px] text-gray-400">
-                    ${letters[i]}
-                </div>
-                <span class="text-gray-200">${text}</span>
-            `;
-            quizOptionsContainer.appendChild(btn);
+    // VIEW
+    function setView(view) {
+        state.view = view;
+        ['home','career','quiz','trophies','settings'].forEach(v => {
+            const sec = $('#view-' + v);
+            if (!sec) return;
+            sec.classList.toggle('hw-hidden', v !== view);
+        });
+        $$('nav button[data-view]').forEach(btn => {
+            const active = btn.dataset.view === view;
+            btn.classList.toggle('bg-slate-900', active);
+            btn.classList.toggle('text-hw-gold-deep', active);
+            btn.classList.toggle('font-semibold', active);
+            if (!active) btn.classList.add('text-slate-300');
         });
 
-        appState.quizSelected = null;
-        appState.quizAnswered = false;
-        quizFeedback.classList.add('hw-hidden');
-        quizFeedback.textContent = '';
+        if (view === 'quiz') startQuizTimer();
+        else stopQuizTimer();
 
-        appState.quizTimeMax = q.time;
-        appState.quizTimeLeft = q.time;
-        quizTimeLeftEl.textContent = q.time;
-        quizTimerBar.style.width = '100%';
-
-        quizNextBtn.textContent = 'Check Answer';
+        window.scrollTo({top:0, behavior:'smooth'});
     }
 
-    quizOptionsContainer.addEventListener('click', e => {
-        const btn = e.target.closest('.quiz-option');
-        if (!btn || appState.quizAnswered) return;
-        appState.quizSelected = Number(btn.dataset.index);
-        [...quizOptionsContainer.querySelectorAll('.quiz-option')]
-            .forEach(b => b.classList.remove('hw-option-selected'));
-        btn.classList.add('hw-option-selected');
+    // XP / CAREER
+    function updateXP(delta) {
+        state.xp = Math.max(0, state.xp + delta);
+        state.xpCurrent = Math.max(0, Math.min(state.xpToNext, state.xpCurrent + delta));
+
+        const xpPerc = (state.xpCurrent / state.xpToNext) * 100;
+        $('#xp-balance').textContent = state.xp.toLocaleString('en-US');
+        $('#career-xp-current').textContent = state.xpCurrent;
+        $('#career-xp-next').textContent = state.xpToNext;
+        $('#career-xp-bar').style.width = xpPerc + '%';
+        $('#settings-xp').textContent = state.xp.toLocaleString('en-US');
+    }
+
+    function applyRoleProgressUI() {
+        $('#role-actor-progress-label').textContent = state.roles.actor + '%';
+        $('#role-actor-progress-bar').style.width = state.roles.actor + '%';
+        $('#role-director-progress-label').textContent = state.roles.director + '%';
+        $('#role-director-progress-bar').style.width = state.roles.director + '%';
+        $('#role-writer-progress-label').textContent = state.roles.writer + '%';
+        $('#role-writer-progress-bar').style.width = state.roles.writer + '%';
+        $('#role-producer-progress-label').textContent = state.roles.producer + '%';
+        $('#role-producer-progress-bar').style.width = state.roles.producer + '%';
+    }
+
+    // RADAR
+    function drawRadar() {
+        if (!window.Plotly) return;
+        const r = state.radar;
+        const theta = ['Emotion','Range','Editing','Finance','Rhythm','Emotion'];
+
+        Plotly.newPlot('radar-chart', [{
+            type:'scatterpolar',
+            r, theta,
+            fill:'toself',
+            fillcolor:'rgba(246,224,94,0.18)',
+            line:{color:'#f6e05e'}
+        }], {
+            margin:{t:10,r:10,b:10,l:10},
+            paper_bgcolor:'rgba(0,0,0,0)',
+            plot_bgcolor:'rgba(0,0,0,0)',
+            polar:{
+                bgcolor:'rgba(0,0,0,0)',
+                radialaxis:{
+                    visible:true,
+                    range:[0,60],
+                    tickfont:{size:8,color:'#64748b'},
+                    gridcolor:'#1f2937'
+                },
+                angularaxis:{
+                    tickfont:{size:10,color:'#cbd5f5'},
+                    gridcolor:'#1f2937'
+                }
+            },
+            showlegend:false
+        }, {displayModeBar:false, responsive:true});
+    }
+
+    function nudgeRadar(correct) {
+        const d = correct ? 3 : 1;
+        state.radar = state.radar.map((v,i)=>(i===0||i===1)?v+d:v);
+        drawRadar();
+    }
+
+    // MISSIONS
+    function renderMission() {
+        const m = state.missions[state.missionIndex];
+        $('#mission-role-label').textContent = 'Actor · Scene ' + (state.missionIndex + 1);
+        $('#mission-title').textContent = m.title;
+        $('#mission-step-label').textContent = 'Scene ' + (state.missionIndex + 1) + ' / ' + state.missions.length;
+        $('#mission-scenario').textContent = m.scenario;
+        $('#mission-image').src = m.image;
+
+        const cont = $('#mission-options');
+        cont.innerHTML = '';
+        const letters=['A','B','C','D'];
+        m.options.forEach((text,idx)=>{
+            const btn=document.createElement('button');
+            btn.className='mission-option w-full text-left px-3 py-2 rounded-lg border border-slate-600 bg-slate-900/70 hover:bg-slate-800 flex items-center gap-3 text-sm';
+            btn.dataset.index=idx;
+            btn.innerHTML=
+                `<div class="w-6 h-6 rounded-full border border-slate-500 flex items-center justify-center text-xs text-slate-300">
+                    ${letters[idx]}
+                 </div>
+                 <span class="text-slate-100">${text}</span>`;
+            cont.appendChild(btn);
+        });
+
+        state.missionSelected=null;
+        state.missionFinished=false;
+        $('#mission-hint').classList.add('hw-hidden');
+        $('#mission-feedback').classList.add('hw-hidden');
+        $('#btn-confirm').textContent='Confirm Choice';
+    }
+
+    $('#mission-options').addEventListener('click',e=>{
+        const btn=e.target.closest('.mission-option');
+        if(!btn || state.missionFinished) return;
+        state.missionSelected=Number(btn.dataset.index);
+        $$('#mission-options .mission-option').forEach(b=>b.classList.remove('mission-option-selected'));
+        btn.classList.add('mission-option-selected');
     });
 
-    function startQuizTimer() {
-        stopQuizTimer();
-        if (!appState.quizQuestions.length) return;
-        appState.quizTimeLeft = appState.quizTimeMax;
-        quizTimeLeftEl.textContent = appState.quizTimeLeft;
-        quizTimerBar.style.width = '100%';
+    $('#btn-hint').addEventListener('click',()=>{
+        const m=state.missions[state.missionIndex];
+        const el=$('#mission-hint');
+        if(!el.classList.contains('hw-hidden')) return;
+        el.textContent='Hint: '+m.hint;
+        el.classList.remove('hw-hidden');
+        updateXP(-50);
+    });
 
-        appState.quizTimer = setInterval(() => {
-            appState.quizTimeLeft -= 1;
-            if (appState.quizTimeLeft < 0) {
+    $('#btn-confirm').addEventListener('click',()=>{
+        const m=state.missions[state.missionIndex];
+        if(state.missionFinished){
+            state.missionIndex=(state.missionIndex+1)%state.missions.length;
+            renderMission();
+            return;
+        }
+        if(state.missionSelected===null){
+            const fb=$('#mission-feedback');
+            fb.textContent='Choose an option first.';
+            fb.classList.remove('hw-hidden');
+            return;
+        }
+        state.missionFinished=true;
+        const correct=state.missionSelected===m.correct;
+
+        const btns=$$('#mission-options .mission-option');
+        btns.forEach((b,i)=>{
+            b.classList.remove('mission-option-selected');
+            if(i===m.correct) b.classList.add('mission-option-correct');
+            else if(i===state.missionSelected) b.classList.add('mission-option-wrong');
+        });
+
+        const fb=$('#mission-feedback');
+        fb.textContent=correct
+            ? 'Correct. That plays with subtlety and leaves room for the camera.'
+            : 'Not quite. Think about what the lens sees in a close‑up and which choice feels grounded.';
+        fb.classList.remove('hw-hidden');
+
+        updateXP(correct?120:30);
+        nudgeRadar(correct);
+        state.roles.actor=Math.min(100,state.roles.actor+(correct?6:2));
+        applyRoleProgressUI();
+
+        $('#btn-confirm').textContent=
+            state.missionIndex < state.missions.length-1 ? 'Next Scene' : 'Restart Path';
+    });
+
+    $('#btn-mission-help').addEventListener('click',()=>{
+        alert('Think about what the camera sees: shot type, genre and inner life of the character.');
+    });
+
+    $('#btn-view-all-roles').addEventListener('click',()=>{
+        alert('Actor, Director, Writer and Producer paths are planned. In this prototype only Actor is fully playable.');
+    });
+
+    $('#role-director-card').addEventListener('click',()=>{
+        alert('Director mode is a concept here – would contain coverage and camera missions.');
+    });
+    $('#role-writer-card').addEventListener('click',()=>{
+        alert('Writer mode is a concept in this prototype.');
+    });
+    $('#role-producer-card').addEventListener('click',()=>{
+        alert('Producer mode (budgets & strategy) is only conceptual in this build.');
+    });
+
+    $('#role-actor-card').addEventListener('click',()=>{
+        state.missionIndex=0; renderMission();
+    });
+    $('#btn-continue-actor').addEventListener('click',e=>{
+        e.stopPropagation();
+        state.missionIndex=0; renderMission();
+        window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    $('#btn-vip').addEventListener('click',()=>{
+        alert('VIP is just a UX preview in this prototype – no real purchases.');
+    });
+
+    // QUIZ
+    function loadQuizQuestions(){
+        state.quiz.questions=
+            state.quiz.mode==='all'
+                ? [...QUIZ_BANK]
+                : QUIZ_BANK.filter(q=>q.mode===state.quiz.mode);
+        state.quiz.index=0;
+    }
+
+    function renderQuizQuestion(){
+        const q=state.quiz.questions[state.quiz.index];
+        if(!q) return;
+        $('#quiz-topic').textContent=q.topic;
+        $('#quiz-difficulty').textContent='Difficulty: '+q.difficulty;
+        $('#quiz-counter').textContent=(state.quiz.index+1)+' / '+state.quiz.questions.length;
+        $('#quiz-question').textContent=q.question;
+
+        const cont=$('#quiz-options');
+        cont.innerHTML='';
+        const letters=['A','B','C','D'];
+        q.options.forEach((text,idx)=>{
+            const btn=document.createElement('button');
+            btn.className='quiz-option w-full text-left px-3 py-2 rounded-lg border border-slate-600 bg-slate-900/70 hover:bg-slate-800 flex items-center gap-3 text-xs';
+            btn.dataset.index=idx;
+            btn.innerHTML=
+                `<div class="w-6 h-6 rounded-full border border-slate-500 flex items-center justify-center text-[11px] text-slate-300">
+                    ${letters[idx]}
+                 </div>
+                 <span class="text-slate-100">${text}</span>`;
+            cont.appendChild(btn);
+        });
+
+        state.quiz.selected=null;
+        state.quiz.answered=false;
+        $('#quiz-feedback').classList.add('hw-hidden');
+        $('#quiz-next').textContent='Check Answer';
+
+        state.quiz.timeMax=q.time;
+        state.quiz.timeLeft=q.time;
+        $('#quiz-time-left').textContent=q.time;
+        $('#quiz-timer-bar').style.width='100%';
+    }
+
+    $('#quiz-options').addEventListener('click',e=>{
+        const btn=e.target.closest('.quiz-option');
+        if(!btn || state.quiz.answered) return;
+        state.quiz.selected=Number(btn.dataset.index);
+        $$('#quiz-options .quiz-option').forEach(b=>b.classList.remove('quiz-option-selected'));
+        btn.classList.add('quiz-option-selected');
+    });
+
+    function startQuizTimer(){
+        stopQuizTimer();
+        if(!state.quiz.questions.length) return;
+        state.quiz.timer=setInterval(()=>{
+            state.quiz.timeLeft-=1;
+            if(state.quiz.timeLeft<0){
                 stopQuizTimer();
-                autoFailQuizQuestion();
+                autoFailQuiz();
                 return;
             }
-            const pct = (appState.quizTimeLeft / appState.quizTimeMax) * 100;
-            quizTimeLeftEl.textContent = appState.quizTimeLeft;
-            quizTimerBar.style.width = pct + '%';
-        }, 1000);
+            $('#quiz-time-left').textContent=state.quiz.timeLeft;
+            $('#quiz-timer-bar').style.width=
+                (state.quiz.timeLeft/state.quiz.timeMax*100)+'%';
+        },1000);
     }
-    function stopQuizTimer() {
-        if (appState.quizTimer) {
-            clearInterval(appState.quizTimer);
-            appState.quizTimer = null;
+    function stopQuizTimer(){
+        if(state.quiz.timer){
+            clearInterval(state.quiz.timer);
+            state.quiz.timer=null;
         }
     }
 
-    function autoFailQuizQuestion() {
-        if (appState.quizAnswered) return;
-        appState.quizSelected = null;
+    function updateQuizStats(correct){
+        const s=state.quiz.stats;
+        s.answered++;
+        if(correct){
+            s.correct++; s.streak++;
+            s.bestStreak=Math.max(s.bestStreak,s.streak);
+        }else s.streak=0;
+        const acc=s.answered ? Math.round(s.correct/s.answered*100):0;
+        $('#quiz-accuracy').textContent=acc+'%';
+        $('#quiz-best-streak').textContent=s.bestStreak;
+        $('#quiz-total').textContent=s.answered;
+        $('#quiz-streak').textContent=s.streak;
+    }
+
+    function autoFailQuiz(){
+        if(state.quiz.answered) return;
+        state.quiz.selected=null;
         checkQuizAnswer(true);
     }
 
-    function updateQuizStats(correct) {
-        appState.quizStats.answered++;
-        if (correct) {
-            appState.quizStats.correct++;
-            appState.quizStats.streak++;
-            appState.quizStats.bestStreak = Math.max(
-                appState.quizStats.bestStreak,
-                appState.quizStats.streak
-            );
-        } else {
-            appState.quizStats.streak = 0;
-        }
+    function checkQuizAnswer(fromTimeout=false){
+        const q=state.quiz.questions[state.quiz.index];
+        if(!q) return;
 
-        const acc = appState.quizStats.answered ?
-            Math.round(appState.quizStats.correct / appState.quizStats.answered * 100) : 0;
-
-        quizAccuracyEl.textContent = acc + '%';
-        quizBestStreakEl.textContent = appState.quizStats.bestStreak;
-        quizTotalAnsweredEl.textContent = appState.quizStats.answered;
-        quizStreakEl.textContent = appState.quizStats.streak;
-    }
-
-    function checkQuizAnswer(fromTimeout = false) {
-        if (appState.quizAnswered) {
-            appState.quizIndex = (appState.quizIndex + 1) % appState.quizQuestions.length;
+        if(state.quiz.answered){
+            state.quiz.index=(state.quiz.index+1)%state.quiz.questions.length;
             renderQuizQuestion();
             startQuizTimer();
             return;
         }
 
-        const q = appState.quizQuestions[appState.quizIndex];
-        appState.quizAnswered = true;
         stopQuizTimer();
+        state.quiz.answered=true;
 
-        const correctIndex = q.correctIndex;
-        const selected = appState.quizSelected;
-        const correct = selected === correctIndex;
-
-        const options = [...quizOptionsContainer.querySelectorAll('.quiz-option')];
-        options.forEach((btn, i) => {
-            btn.classList.remove('hw-option-selected');
-            if (i === correctIndex) {
-                btn.classList.add('hw-option-correct');
-            } else if (i === selected) {
-                btn.classList.add('hw-option-wrong');
-            }
+        const correct=state.quiz.selected===q.correct;
+        const opts=$$('#quiz-options .quiz-option');
+        opts.forEach((btn,i)=>{
+            btn.classList.remove('quiz-option-selected');
+            if(i===q.correct) btn.classList.add('quiz-option-correct');
+            else if(i===state.quiz.selected) btn.classList.add('quiz-option-wrong');
         });
 
-        if (fromTimeout) {
-            quizFeedback.textContent = 'Time is up. ' + q.explanation;
-        } else if (correct) {
-            quizFeedback.textContent = 'Correct. ' + q.explanation;
-        } else if (selected == null) {
-            quizFeedback.textContent = 'No answer selected. ' + q.explanation;
-        } else {
-            quizFeedback.textContent = 'Not quite. ' + q.explanation;
-        }
-        quizFeedback.classList.remove('hw-hidden');
+        const fb=$('#quiz-feedback');
+        if(fromTimeout) fb.textContent='Time is up. '+q.explanation;
+        else if(state.quiz.selected==null) fb.textContent='No answer chosen. '+q.explanation;
+        else if(correct) fb.textContent='Correct. '+q.explanation;
+        else fb.textContent='Not quite. '+q.explanation;
+        fb.classList.remove('hw-hidden');
 
         updateQuizStats(correct && !fromTimeout);
-        updateXP(correct ? 60 : 20);
-
-        quizNextBtn.textContent = 'Next Question';
+        updateXP(correct?60:20);
+        $('#quiz-next').textContent='Next Question';
     }
 
-    quizNextBtn.addEventListener('click', () => checkQuizAnswer(false));
-    quizSkipBtn.addEventListener('click', () => {
-        if (!appState.quizAnswered) {
-            appState.quizSelected = null;
+    $('#quiz-next').addEventListener('click',()=>checkQuizAnswer(false));
+    $('#quiz-skip').addEventListener('click',()=>{
+        if(!state.quiz.answered){
+            state.quiz.selected=null;
             checkQuizAnswer(false);
-        } else {
-            appState.quizIndex = (appState.quizIndex + 1) % appState.quizQuestions.length;
+        }else{
+            state.quiz.index=(state.quiz.index+1)%state.quiz.questions.length;
             renderQuizQuestion();
             startQuizTimer();
         }
     });
-
-    quizResetBtn.addEventListener('click', () => {
-        appState.quizStats = {answered:0, correct:0, streak:0, bestStreak:0};
+    $('#quiz-reset').addEventListener('click',()=>{
+        state.quiz.stats={answered:0,correct:0,streak:0,bestStreak:0};
         updateQuizStats(false);
-        appState.quizIndex = 0;
+        state.quiz.index=0;
         renderQuizQuestion();
         startQuizTimer();
     });
 
-    quizModeButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const mode = btn.dataset.mode;
-            appState.quizMode = mode;
-
-            quizModeButtons.forEach(b => {
-                b.classList.remove('bg-gray-900','text-hw-gold','border-hw-gold');
-                b.classList.add('bg-gray-800','text-gray-300','border-gray-700');
+    $$('.quiz-mode-btn').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            const mode=btn.dataset.mode;
+            state.quiz.mode=mode;
+            $$('.quiz-mode-btn').forEach(b=>{
+                b.classList.remove('bg-slate-900','text-hw-gold-deep','border-hw-gold-deep');
+                b.classList.add('bg-slate-800','text-slate-100','border-slate-700');
             });
-            btn.classList.add('bg-gray-900','text-hw-gold','border-hw-gold');
-            btn.classList.remove('bg-gray-800','text-gray-300','border-gray-700');
+            btn.classList.add('bg-slate-900','text-hw-gold-deep','border-hw-gold-deep');
+            btn.classList.remove('bg-slate-800','text-slate-100','border-slate-700');
 
-            loadQuizQuestionsForMode();
-            appState.quizIndex = 0;
+            loadQuizQuestions();
             renderQuizQuestion();
             startQuizTimer();
         });
     });
 
-    // ---------- TROPHIES ----------
-    const TROPHIES = [
-        {
-            id: 'risingStar',
-            title: 'Rising Star',
-            description: 'Earn 1,000 XP across any mode.',
-            group: 'career',
-            rarity: 'Common',
-            unlocked: true,
-            icon: '<i class="fa-solid fa-star"></i>'
-        },
-        {
-            id: 'firstCut',
-            title: 'First Cut',
-            description: 'Finish your first full mission.',
-            group: 'career',
-            rarity: 'Common',
-            unlocked: true,
-            icon: '<i class="fa-solid fa-film"></i>'
-        },
-        {
-            id: 'quizSpark',
-            title: 'Quiz Spark',
-            description: 'Answer 5 quiz questions correctly in a row.',
-            group: 'quiz',
-            rarity: 'Rare',
-            unlocked: false,
-            icon: '<i class="fa-solid fa-bolt"></i>'
-        },
-        {
-            id: 'perfectionTake',
-            title: 'Perfection Take',
-            description: 'Reach 90% accuracy in quizzes.',
-            group: 'quiz',
-            rarity: 'Epic',
-            unlocked: false,
-            icon: '<i class="fa-solid fa-clapperboard"></i>'
-        }
-    ];
-
-    function renderTrophies(filter = 'all') {
-        trophiesGrid.innerHTML = '';
-        const items = TROPHIES.filter(t => filter === 'all' || t.group === filter);
-        items.forEach(t => {
-            const card = document.createElement('button');
-            card.className =
-                'trophy-card text-left bg-gray-900 rounded-xl border px-3 py-3 flex gap-2 items-center ' +
-                (t.unlocked ? 'border-hw-gold/60' : 'border-gray-700 opacity-70');
-            card.dataset.id = t.id;
-            card.innerHTML = `
+    // TROPHIES
+    function renderTrophies(filter='all'){
+        const grid=$('#trophies-grid');
+        grid.innerHTML='';
+        const list=TROPHIES.filter(t=>filter==='all'||t.group===filter);
+        list.forEach(t=>{
+            const card=document.createElement('button');
+            card.className='trophy-card text-left bg-hw-card rounded-xl border px-3 py-3 flex gap-3 items-center '+
+                (t.unlocked?'border-hw-gold-deep/70':'border-slate-700 opacity-70');
+            card.dataset.id=t.id;
+            card.innerHTML=`
                 <div class="w-9 h-9 rounded-full flex items-center justify-center
-                            ${t.unlocked ? 'bg-gradient-to-b from-gray-700 to-gray-800 border border-hw-gold text-hw-gold' : 'bg-gray-800 border border-gray-700 text-gray-500'}">
-                    ${t.icon}
+                            ${t.unlocked?'bg-gradient-to-b from-slate-600 to-slate-900 border border-hw-gold-deep text-hw-gold-deep':'bg-slate-800 border border-slate-700 text-slate-400'}">
+                    <i class="fa-solid ${t.icon}"></i>
                 </div>
                 <div class="flex-1">
-                    <p class="text-[12px] font-semibold ${t.unlocked ? 'text-white' : 'text-gray-400'}">${t.title}</p>
-                    <p class="text-[10px] text-gray-400 mt-0.5 line-clamp-2">${t.description}</p>
-                </div>
-            `;
-            trophiesGrid.appendChild(card);
+                    <p class="text-[12px] font-semibold ${t.unlocked?'text-slate-100':'text-slate-300'}">${t.title}</p>
+                    <p class="text-[10px] text-slate-400 mt-0.5">${t.description}</p>
+                </div>`;
+            grid.appendChild(card);
         });
 
-        const total = TROPHIES.length;
-        const earned = TROPHIES.filter(t => t.unlocked).length;
-        trophiesTotal.textContent = total;
-        trophiesEarned.textContent = earned;
+        $('#trophies-total').textContent=TROPHIES.length;
+        $('#trophies-unlocked').textContent=TROPHIES.filter(t=>t.unlocked).length;
     }
 
-    trophyFilterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const filter = btn.dataset.filter;
-            trophyFilterButtons.forEach(b => {
-                b.classList.remove('bg-gray-900','text-hw-gold','border-hw-gold');
-                b.classList.add('bg-gray-800','text-gray-300','border-gray-700');
+    $$('.trophy-filter').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            const filter=btn.dataset.filter;
+            $$('.trophy-filter').forEach(b=>{
+                b.classList.remove('bg-slate-900','text-hw-gold-deep','border-hw-gold-deep');
+                b.classList.add('bg-slate-800','text-slate-100','border-slate-700');
             });
-            btn.classList.add('bg-gray-900','text-hw-gold','border-hw-gold');
-            btn.classList.remove('bg-gray-800','text-gray-300','border-gray-700');
-
-            renderTrophies(filter === 'all' ? 'all' : filter);
+            btn.classList.add('bg-slate-900','text-hw-gold-deep','border-hw-gold-deep');
+            btn.classList.remove('bg-slate-800','text-slate-100','border-slate-700');
+            renderTrophies(filter==='all'?'all':filter);
         });
     });
 
-    trophiesGrid.addEventListener('click', e => {
-        const card = e.target.closest('.trophy-card');
-        if (!card) return;
-        const t = TROPHIES.find(x => x.id === card.dataset.id);
-        if (!t) return;
-
-        showPopup(t.title,
-            `<p>${t.description}</p>
-             <p class="mt-2 text-xs text-gray-400">
-                 Type: <span class="text-gray-200">${t.group === 'career' ? 'Career' : 'Quiz'}</span> ·
-                 Rarity: <span class="text-gray-200">${t.rarity}</span>
-             </p>
-             <p class="mt-2 text-xs text-gray-500">
-                 In a full game this would also show the exact date, production you earned it on, and share options.
-             </p>`);
-    });
-
-    trophiesHighlightInfoBtn.addEventListener('click', () => {
-        showPopup('Rising Star Trophy',
-            `<p>Earn a total of 1,000 XP across Career and Quiz modes.</p>
-             <p class="mt-2 text-xs text-gray-400">
-                 In this prototype your current XP is <span class="text-hw-gold">${appState.xp}</span>.
-             </p>`);
-    });
-
-    const trophyDetailsCarousel = {
-        risingStar: {
-            title: 'Rising Star',
-            body: '<p>You are quickly building your reputation in Hollywood. Keep completing missions to reach full stardom.</p>'
-        },
-        firstCut: {
-            title: 'First Cut',
-            body: '<p>You successfully passed your first serious mission. More challenges await.</p>'
-        },
-        bestActor: {
-            title: 'Best Actor (Nominee)',
-            body: '<p>You are already on awards radars. Focus on emotional depth to win.</p>'
-        },
-        directorsChair: {
-            title: "Director's Chair",
-            body: "<p>You\'re starting to make key decisions behind the camera. Full director mode unlocks here.</p>"
-        }
-    };
-
-    trophyButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const id = btn.dataset.trophyId;
-            const data = trophyDetailsCarousel[id];
-            if (!data) return;
-            showPopup(data.title, data.body);
+    // короткие карточки под радаром
+    $$('[data-trophy-short]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            const t=TROPHIES.find(x=>x.id===btn.dataset.trophyShort);
+            if(t) alert(t.title+': '+t.description);
         });
     });
 
-    // ---------- SETTINGS ----------
-    function applySettingsUI() {
-        settingsLevelLabel.textContent = appState.level;
-        settingsCareerTitle.textContent = 'Rising Star';
-
-        settingsToggles.forEach(btn => {
-            const key = btn.dataset.setting;
-            const isOn = !!appState.settings[key];
-            const thumb = btn.querySelector('.toggle-thumb');
-            if (isOn) {
-                btn.classList.remove('bg-gray-600');
+    // SETTINGS
+    function applySettingsUI(){
+        $('#settings-level').textContent=state.level;
+        $('#settings-title').textContent='Rising Star';
+        $$('.settings-toggle').forEach(btn=>{
+            const key=btn.dataset.setting;
+            const on=!!state.settings[key];
+            const thumb=btn.querySelector('.toggle-thumb');
+            if(on){
+                btn.classList.remove('bg-slate-600');
                 btn.classList.add('bg-emerald-500');
-                thumb.style.transform = 'translateX(1.25rem)';
-            } else {
-                btn.classList.add('bg-gray-600');
+                thumb.style.transform='translateX(1.25rem)';
+            }else{
+                btn.classList.add('bg-slate-600');
                 btn.classList.remove('bg-emerald-500');
-                thumb.style.transform = 'translateX(0px)';
+                thumb.style.transform='translateX(0)';
             }
         });
     }
-
-    settingsToggles.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const key = btn.dataset.setting;
-            appState.settings[key] = !appState.settings[key];
+    $$('.settings-toggle').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            const key=btn.dataset.setting;
+            state.settings[key]=!state.settings[key];
             applySettingsUI();
         });
     });
 
-    settingsResetProgressBtn.addEventListener('click', () => {
-        appState.xp = 0;
-        appState.xpCurrent = 0;
-        appState.roles.actor.progress = 0;
-        appState.roles.director.progress = 0;
-        appState.roles.writer.progress = 0;
-        appState.roles.producer.progress = 0;
-        appState.radarData = [10,10,5,5,8,10];
-
+    $('#btn-reset-demo').addEventListener('click',()=>{
+        state.xp=0;
+        state.xpCurrent=0;
+        state.roles.actor=0;
+        state.roles.director=0;
+        state.roles.writer=0;
+        state.roles.producer=0;
+        state.radar=[10,10,5,5,8,10];
+        state.quiz.stats={answered:0,correct:0,streak:0,bestStreak:0};
         updateXP(0);
         applyRoleProgressUI();
-        renderRadarChart();
-
-        appState.quizStats = {answered:0, correct:0, streak:0, bestStreak:0};
+        drawRadar();
         updateQuizStats(false);
-
-        showPopup('Demo progress reset',
-            '<p>Your XP, role progress and quiz stats were reset for this demo session.</p>');
+        alert('Demo progress reset for this session.');
     });
 
-    vipUpgradeBtn.addEventListener('click', () => {
-        showPopup('VIP Access',
-            `<p>VIP unlocks:</p>
-             <ul class="list-disc list-inside mt-2 text-xs text-gray-300 space-y-1">
-                 <li>Extra missions & higher difficulty.</li>
-                 <li>Advanced performance analytics.</li>
-                 <li>Exclusive cosmetic items & badges.</li>
-             </ul>
-             <p class="mt-2 text-xs text-gray-500">
-                 In this prototype VIP is cosmetic only – no purchases or accounts involved.
-             </p>`);
-    });
-
-    // ---------- AVATAR UPLOAD ----------
-    function applyAvatarToUI(url) {
-        headerAvatarImg.src = url;
-        settingsAvatarImg.src = url;
+    function applyAvatar(url){
+        $('#header-avatar').src=url;
+        $('#settings-avatar').src=url;
     }
+    applyAvatar(state.avatar);
 
-    function handleAvatarFile(file) {
-        if (!file) return;
-        if (!file.type.startsWith('image/')) {
-            showPopup('Profile Photo',
-                '<p>Please choose an image file (JPG, PNG, etc.).</p>');
-            return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = function (e) {
-            const dataUrl = e.target.result;
-            appState.profileAvatar = dataUrl;
-            applyAvatarToUI(dataUrl);
-
-            showPopup('Profile Photo Updated',
-                '<p>Your profile photo has been updated in this session.</p>' +
-                '<p class="mt-2 text-xs text-gray-500">It is not uploaded anywhere and will reset after page refresh.</p>');
+    $('#btn-change-avatar').addEventListener('click',()=>$('#avatar-input').click());
+    $('#avatar-input').addEventListener('change',e=>{
+        const file=e.target.files && e.target.files[0];
+        if(!file) return;
+        if(!file.type.startsWith('image/')){ alert('Please choose an image file.'); return; }
+        const reader=new FileReader();
+        reader.onload=ev=>{
+            const url=ev.target.result;
+            state.avatar=url;
+            applyAvatar(url);
+            alert('Avatar updated for this session.');
         };
         reader.readAsDataURL(file);
+        e.target.value='';
+    });
+
+    // NAV + HOME
+    $$('nav button[data-view]').forEach(btn=>{
+        btn.addEventListener('click',()=>setView(btn.dataset.view));
+    });
+    $('#home-to-career').addEventListener('click',()=>setView('career'));
+
+    // QUIZ helper
+    function updateQuizStats(initCorrect){
+        // используется и в reset
+        const s=state.quiz.stats;
+        const acc=s.answered ? Math.round(s.correct/s.answered*100):0;
+        $('#quiz-accuracy').textContent=acc+'%';
+        $('#quiz-best-streak').textContent=s.bestStreak;
+        $('#quiz-total').textContent=s.answered;
+        $('#quiz-streak').textContent=s.streak;
     }
 
-    if (avatarChangeBtn && avatarFileInput) {
-        avatarChangeBtn.addEventListener('click', () => {
-            avatarFileInput.click();
-        });
-        avatarFileInput.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            handleAvatarFile(file);
-            // очистим значение, чтобы можно было выбрать тот же файл ещё раз
-            avatarFileInput.value = '';
-        });
-    }
-
-    // ---------- INIT ----------
-    window.addEventListener('load', () => {
-        // аватар по умолчанию
-        applyAvatarToUI(appState.profileAvatar);
-
+    // INIT
+    window.addEventListener('load',()=>{
         applyRoleProgressUI();
-        renderMission();
-        renderRadarChart();
         updateXP(0);
+        drawRadar();
+        renderMission();
+
+        state.quiz.mode='all';
+        loadQuizQuestions();
+        renderQuizQuestion();
+        updateQuizStats(false);
+
+        renderTrophies('all');
         applySettingsUI();
 
-        // Quiz
-        loadQuizQuestionsForMode();
-        renderQuizQuestion();
-
-        // Trophies
-        renderTrophies('all');
-
-        setActiveView('career');
+        setView('career');
     });
 </script>
-
-
-</body></html>
+</body>
+</html>
